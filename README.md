@@ -1,21 +1,24 @@
-# Bengali Wedding Invitation
+# Bengali Digital Wedding Invitation
 
-A premium, responsive Bengali wedding invitation website for Shanku Mondal and Sharmistha Ghosh.
+A mobile-first, scroll-based Bengali wedding invitation for Shanku and Sharmishtha.
 
-## Files
-- `বিয়ের কার্ড/index.html` — invitation content
-- `বিয়ের কার্ড/style.css` — royal maroon, antique gold and 3D styling
-- `বিয়ের কার্ড/script.js` — one-time scroll reveal and subtle motion
-- Root `index.html` — redirects to the invitation folder for GitHub Pages
+## Project structure
 
-## Publish with GitHub Pages
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**, then Save.
-4. Wait for GitHub Pages to publish. The root page redirects into the Bengali folder.
+- `index.html` — redirects GitHub Pages visitors to the invitation page.
+- `বিয়ের কার্ড/index.html` — invitation markup and the complete approved Bengali copy.
+- `বিয়ের কার্ড/style.css` — responsive royal maroon, ivory and antique-gold styling.
+- `বিয়ের কার্ড/script.js` — curtain reveal, one-time scroll reveal, Bengali countdown, calendar links, WhatsApp sharing and optional music handling.
 
-## Photo credit
-The mandap photograph is loaded from Pexels: [Uday Ahir – Indian wedding mandap](https://www.pexels.com/photo/elegant-outdoor-indian-wedding-mandap-decor-39797465/). It is served from Pexels' image CDN, so the page needs an internet connection for the photograph and Google Fonts.
+## Assets and network use
 
-## Important
-The date and family names are transcribed from the supplied invitation image. Please proofread Bengali spellings and the exact venue wording against the printed card before sharing the public invitation.
+- Decorative artwork is inline SVG/CSS; there are no external image URLs or image files required.
+- Google Fonts (Tiro Bangla and Hind Siliguri) are loaded when a network connection is available. System Bengali fonts are used as fallbacks.
+- No audio file was present during the repository audit. To enable the optional Shehnai control, upload a file named `music.mp3` into the `বিয়ের কার্ড/` folder. The script checks for the file before setting the audio source; the invitation remains usable without it.
+
+## GitHub Pages
+
+In **Settings → Pages**, select **Deploy from a branch**, branch `main`, folder `/(root)`, then save. The root page redirects to the invitation folder.
+
+## Content accuracy
+
+Names, dates, addresses, the sacred verse and the formal invitation body are rendered from the exact Bengali text supplied in the project brief. The Bengali calendar dates are retained as supplied; they have not been independently changed or reconciled with a panchang.
