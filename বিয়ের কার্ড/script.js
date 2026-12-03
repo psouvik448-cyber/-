@@ -1,187 +1,121 @@
 (() => {
-  'use strict';
-  const viewport = document.getElementById('bookViewport');
-  const pages = [...document.querySelectorAll('.book-page')];
-  const currentPage = document.getElementById('currentPage');
-  const prev = document.getElementById('prevPage');
-  const next = document.getElementById('nextPage');
-  const bengali = n => String(n).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[Number(d)]);
-  const clamp = (n,min,max) => Math.max(min,Math.min(max,n));
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let activeIndex = 0, rafPending = false;
+'use strict';
+const $=id=>document.getElementById(id);
+const viewport=$('bookViewport'),pages=[...document.querySelectorAll('.book-page')];
+const current=$('currentPage'),prev=$('prevPage'),next=$('nextPage');
+const bengali=n=>String(n).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[Number(d)]);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let active=0,scrollFrame=0,settleTimer=0;
+function paintPage(index){
+ active=clamp(index,0,pages.length-1);
+ current.textContent=bengali(active+1);prev.disabled=active===0;next.disabled=active===pages.length-1;
+ pages.forEach((page,i)=>{page.style.zIndex=String(20-Math.abs(i-active));});
+}
+function goTo(index){
+ const target=clamp(index,0,pages.length-1);
+ pages[target].scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+ paintPage(target);
+}
+function onScroll(){
+ if(scrollFrame)return;
+ scrollFrame=requestAnimationFrame(()=>{
+  scrollFrame=0;
+  const h=viewport.clientHeight||innerHeight;
+  const index=clamp(Math.round(viewport.scrollTop/h),0,pages.length-1);
+  if(index!==active)paintPage(index);
+  if(!reduced){
+   const progress=(viewport.scrollTop/h)-Math.floor(viewport.scrollTop/h);
+   const page=pages[index];
+   page.style.transform='translate3d(0,0,0) rotateX('+(-progress*2.2).toFixed(2)+'deg)';
+   page.style.opacity=String(1-progress*.025);
+   page.style.setProperty('--fold',(progress*.18).toFixed(2));
+   const prior=pages[index-1];
+   if(prior){prior.style.transform='translate3d(0,0,0) rotateX(-2.2deg)';prior.style.opacity='.985';prior.style.setProperty('--fold','.18');}
+  }
+ });
+}
+viewport.addEventListener('scroll',onScroll,{passive:true});
+prev.addEventListener('click',()=>goTo(active-1));next.addEventListener('click',()=>goTo(active+1));
+paintPage(0);
 
-  function updatePageEffects() {
-    rafPending = false;
-    const h = viewport.clientHeight || window.innerHeight;
-    pages.forEach((page, index) => {
-      const top = page.getBoundingClientRect().top - viewport.getBoundingClientRect().top;
-      const progress = clamp(-top / h, 0, 1);
-      const entering = clamp(1 - top / h, 0, 1);
-      let angle = 0, opacity = 1, fold = 0;
-      if (top > 0 && index > activeIndex) {
-        angle = -(1 - entering) * 54;
-        opacity = .72 + entering * .28;
-        fold = (1 - entering) * .6;
-      } else if (top < 0) {
-        angle = -progress * 58;
-        opacity = 1 - progress * .18;
-        fold = progress * .8;
-      }
-      const sideTilt = Math.sin(Math.min(1,Math.abs(angle)/58)*Math.PI) * (top < 0 ? 2.2 : -2.2);
-      page.style.transform = reducedMotion ? 'none' : 'rotateX(' + angle.toFixed(2) + 'deg) rotateY(' + sideTilt.toFixed(2) + 'deg) translateZ(' + (index === activeIndex ? 0 : -Math.abs(angle) * .08).toFixed(1) + 'px)';
-      page.style.opacity = opacity.toFixed(3);
-      page.style.setProperty('--fold', fold.toFixed(3));
-      page.style.zIndex = String(100 - Math.abs(index - activeIndex));
-    });
-  }
-  function setActive(index) {
-    activeIndex = clamp(index,0,pages.length-1);
-    currentPage.textContent = bengali(activeIndex+1);
-    prev.disabled = activeIndex === 0;
-    next.disabled = activeIndex === pages.length-1;
-    updatePageEffects();
-  }
-  function goTo(index) {
-    const target = clamp(index,0,pages.length-1);
-    pages[target].scrollIntoView({behavior:reducedMotion?'auto':'smooth',block:'start'});
-    setActive(target);
-  }
-  viewport.addEventListener('scroll', () => {
-    if (!rafPending) {
-      rafPending = true;
-      requestAnimationFrame(() => {
-        const viewTop = viewport.getBoundingClientRect().top;
-        let idx = 0, nearest = Infinity;
-        pages.forEach((page,i) => {
-          const distance = Math.abs(page.getBoundingClientRect().top - viewTop);
-          if (distance < nearest) { nearest = distance; idx = i; }
-        });
-        if (idx !== activeIndex) setActive(idx);
-        else updatePageEffects();
-      });
-    }
-  }, {passive:true});
-  window.addEventListener('resize', updatePageEffects, {passive:true});
-  prev.addEventListener('click',() => goTo(activeIndex-1));
-  next.addEventListener('click',() => goTo(activeIndex+1));
-  document.getElementById('openInvitation').addEventListener('click',() => {
-    goTo(1);
-    startMusic();
-  });
+// Royal curtain: music begins on the same user gesture; overlay is removed after both panels finish.
+const curtain=$('curtain'),open=$('openInvitation');
+let curtainOpened=false;
+open.addEventListener('click',()=>{
+ if(curtainOpened)return;curtainOpened=true;
+ startMusic();
+ curtain.classList.add('is-opening');
+ goTo(0);
+ let ended=0;
+ const finish=()=>{ended++;if(ended>=2){curtain.classList.add('is-closed');curtain.setAttribute('aria-hidden','true');}};
+ curtain.querySelectorAll('.curtain-panel').forEach(panel=>{
+  panel.addEventListener('transitionend',e=>{if(e.propertyName==='transform')finish();},{once:true});
+ });
+ if(reduced){curtain.classList.add('is-closed');}
+});
 
-  // Bengali countdown to midnight at the beginning of 11 December 2026 (India time).
-  const weddingTime = new Date('2026-12-11T00:00:00+05:30').getTime();
-  const fields = ['days','hours','minutes','seconds'].map(id => document.getElementById(id));
-  function updateCountdown() {
-    let left = Math.max(0,weddingTime-Date.now());
-    const values = [Math.floor(left/86400000)];
-    left %= 86400000; values.push(Math.floor(left/3600000));
-    left %= 3600000; values.push(Math.floor(left/60000));
-    left %= 60000; values.push(Math.floor(left/1000));
-    fields.forEach((el,i) => { if(el) el.textContent = bengali(values[i]).padStart(2,'০'); });
-  }
-  updateCountdown(); window.setInterval(updateCountdown,1000);
+// Bengali countdown to midnight at the start of 11 December 2026, India time.
+const weddingTime=new Date('2026-12-11T00:00:00+05:30').getTime();
+const fields=['days','hours','minutes','seconds'].map($);
+function updateCountdown(){
+ let left=Math.max(0,weddingTime-Date.now());
+ const vals=[Math.floor(left/86400000)];left%=86400000;vals.push(Math.floor(left/3600000));
+ left%=3600000;vals.push(Math.floor(left/60000));left%=60000;vals.push(Math.floor(left/1000));
+ fields.forEach((el,i)=>{if(el)el.textContent=bengali(vals[i]).padStart(2,'০');});
+}
+updateCountdown();setInterval(updateCountdown,1000);
 
-  // Background audio: retain the existing relative path and fade in after a visitor gesture.
-  const music = document.getElementById('bgMusic');
-  const musicToggle = document.getElementById('musicToggle');
-  let manuallyMuted = false, resumeAfterVisibility = false, fadeTimer = null;
-  music.volume = 0;
-  function updateMusicButton(playing) {
-    musicToggle.classList.toggle('is-playing',playing);
-    musicToggle.setAttribute('aria-pressed',String(playing));
-    musicToggle.title = playing ? 'মিউজিক বন্ধ করুন' : 'মিউজিক চালু করুন';
-  }
-  async function startMusic() {
-    if (manuallyMuted || !music) return;
-    try {
-      if (music.paused) await music.play();
-      if (fadeTimer) clearInterval(fadeTimer);
-      music.volume = 0;
-      let v = 0;
-      fadeTimer = window.setInterval(() => {
-        v = Math.min(1,v + .06);
-        music.volume = v;
-        if (v >= 1) { clearInterval(fadeTimer); fadeTimer = null; }
-      },90);
-      updateMusicButton(true);
-    } catch (_) { updateMusicButton(false); }
-  }
-  function stopMusic(byUser) {
-    if (byUser) manuallyMuted = true;
-    if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
-    music.pause(); updateMusicButton(false);
-  }
-  musicToggle.addEventListener('click',() => {
-    if (music.paused) { manuallyMuted = false; startMusic(); }
-    else stopMusic(true);
-  });
-  document.addEventListener('visibilitychange',() => {
-    if (document.hidden) {
-      resumeAfterVisibility = !music.paused && !manuallyMuted;
-      if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
-      music.pause(); updateMusicButton(false);
-    } else if (resumeAfterVisibility && !manuallyMuted) {
-      resumeAfterVisibility = false; startMusic();
-    }
-  });
+// Existing music path retained; gesture-started playback fades to full volume over 1.5 seconds.
+const music=$('bgMusic'),musicButton=$('musicToggle');
+let manuallyMuted=false,wasPlayingBeforeHide=false,fadeFrame=0;
+music.volume=0;
+function buttonState(playing){musicButton.classList.toggle('is-playing',playing);musicButton.setAttribute('aria-pressed',String(playing));}
+function fadeIn(){
+ if(fadeFrame)cancelAnimationFrame(fadeFrame);
+ music.volume=0;const started=performance.now();
+ const step=now=>{const p=Math.min(1,(now-started)/1500);music.volume=p;if(p<1)fadeFrame=requestAnimationFrame(step);else fadeFrame=0;};
+ fadeFrame=requestAnimationFrame(step);
+}
+async function startMusic(){
+ if(manuallyMuted)return;
+ try{if(music.paused)await music.play();fadeIn();buttonState(true);}catch(_){buttonState(false);}
+}
+function pauseMusic(userAction=false){
+ if(userAction)manuallyMuted=true;
+ if(fadeFrame){cancelAnimationFrame(fadeFrame);fadeFrame=0;}
+ music.pause();buttonState(false);
+}
+musicButton.addEventListener('click',()=>{if(music.paused){manuallyMuted=false;startMusic();}else pauseMusic(true);});
+document.addEventListener('visibilitychange',()=>{
+ document.body.classList.toggle('is-hidden',document.hidden);
+ if(document.hidden){wasPlayingBeforeHide=!music.paused&&!manuallyMuted;pauseMusic(false);}
+ else if(wasPlayingBeforeHide&&!manuallyMuted){wasPlayingBeforeHide=false;startMusic();}
+});
 
-  // Calendar links use all-day dates; end date is exclusive as required by Google Calendar.
-  document.querySelectorAll('[data-calendar-date]').forEach(link => {
-    const params = new URLSearchParams({
-      action:'TEMPLATE', text:link.dataset.calendarTitle || '',
-      dates:link.dataset.calendarDate || '',
-      details:link.dataset.calendarDetails || '',
-      location:link.dataset.calendarLocation || ''
-    });
-    link.href = 'https://calendar.google.com/calendar/render?' + params.toString();
-    link.target = '_blank'; link.rel = 'noopener noreferrer';
-  });
+// Working Google Calendar all-day links; end date is exclusive.
+document.querySelectorAll('[data-calendar-date]').forEach(link=>{
+ const p=new URLSearchParams({action:'TEMPLATE',text:link.dataset.calendarTitle||'',dates:link.dataset.calendarDate||'',details:link.dataset.calendarDetails||'',location:link.dataset.calendarLocation||''});
+ link.href='https://calendar.google.com/calendar/render?'+p.toString();link.target='_blank';link.rel='noopener noreferrer';
+});
 
-  const toast = document.getElementById('toast');
-  let toastTimer;
-  function showToast(message) {
-    toast.textContent = message; toast.classList.add('show');
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'),2600);
-  }
-  const petalColors = ['#e6a02f','#d94b48','#f0c35e','#c83d52','#e88b35'];
-  function createPetal(i, ambient) {
-    const petal = document.createElement('span');
-    petal.className = 'petal';
-    petal.style.setProperty('--x',(4+Math.random()*92)+'vw');
-    petal.style.setProperty('--size',(ambient ? 6 : 7)+Math.random()*(ambient ? 6 : 8)+'px');
-    petal.style.setProperty('--duration',(ambient ? 8 : 2.4)+Math.random()*(ambient ? 5 : 1.8)+'s');
-    petal.style.setProperty('--drift',((Math.random()-.5)*(ambient ? 70 : 150))+'px');
-    petal.style.setProperty('--spin',((Math.random()-.5)*900)+'deg');
-    petal.style.setProperty('--petal-color',petalColors[i%petalColors.length]);
-    if (ambient) petal.style.opacity = '.48';
-    document.body.appendChild(petal);
-    window.setTimeout(() => petal.remove(),ambient ? 14000 : 4600);
-  }
-  // A few delicate petals drift down on entry; the total remains lightweight.
-  for (let i=0;i<5;i++) {
-    window.setTimeout(() => createPetal(i,true),i*850);
-  }
-  function petalBurst() {
-    document.querySelectorAll('.petal').forEach(p => p.remove());
-    for (let i=0;i<12;i++) {
-      createPetal(i,false);
-    }
-    showToast('আপনাদের আশীর্বাদ ও ভালোবাসার জন্য ধন্যবাদ!');
-  }
-  document.getElementById('blessingButton').addEventListener('click',petalBurst);
+// Lightweight petal burst (12 short-lived CSS elements only) and toast.
+const toast=$('toast');let toastTimer=0;
+function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600);}
+const colors=['#e6a02f','#d94b48','#f0c35e','#c83d52','#e88b35'];
+function petal(i){
+ const el=document.createElement('span');el.className='petal';
+ el.style.setProperty('--x',(8+Math.random()*84)+'vw');el.style.setProperty('--size',(7+Math.random()*8)+'px');
+ el.style.setProperty('--duration',(2.5+Math.random()*1.4)+'s');el.style.setProperty('--drift',((Math.random()-.5)*130)+'px');
+ el.style.setProperty('--spin',((Math.random()-.5)*720)+'deg');el.style.setProperty('--petal-color',colors[i%colors.length]);
+ document.body.appendChild(el);setTimeout(()=>el.remove(),4100);
+}
+$('blessingButton').addEventListener('click',()=>{document.querySelectorAll('.petal').forEach(p=>p.remove());for(let i=0;i<12;i++)petal(i);showToast('আপনাদের আশীর্বাদ ও ভালোবাসার জন্য ধন্যবাদ!');});
 
-  document.getElementById('shareInvitation').addEventListener('click',async () => {
-    const cleanUrl = window.location.origin + window.location.pathname;
-    const shareText = 'শঙ্কু ও শর্মিষ্ঠার শুভ বিবাহের নিমন্ত্রণপত্র 💐\n' + cleanUrl;
-    const whatsapp = 'https://wa.me/?text=' + encodeURIComponent(shareText);
-    try {
-      if (navigator.share) await navigator.share({title:'শুভ বিবাহ | শঙ্কু ও শর্মিষ্ঠা',text:shareText,url:cleanUrl});
-      else window.open(whatsapp,'_blank','noopener,noreferrer');
-    } catch (_) {
-      // If the native share sheet is dismissed, keep the explicit WhatsApp action available.
-    }
-  });
-
-  setActive(0);
+// WhatsApp share always uses the canonical clean path (no query parameters).
+$('shareInvitation').addEventListener('click',()=>{
+ const cleanUrl=location.origin+location.pathname;
+ const message='শঙ্কু ও শর্মিষ্ঠার শুভ বিবাহের নিমন্ত্রণপত্র 💐\n'+cleanUrl;
+ location.href='https://wa.me/?text='+encodeURIComponent(message);
+});
 })();
