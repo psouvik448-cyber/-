@@ -54,19 +54,19 @@
   // A HEAD check avoids assigning a missing audio URL on GitHub Pages.
   fetch('./music.mp3', { method: 'HEAD', cache: 'no-store' })
     .then(response => {
-      if (!response.ok) return;
+      if (!response.ok) {\n        musicToggle.hidden = false;\n        musicToggle.disabled = true;\n        musicToggle.title = 'Upload music.mp3 in this folder to enable audio';\n        musicToggle.classList.add('music-unavailable');\n        return;\n      }
       music.src = './music.mp3';
       music.load();
       musicAvailable = true;
       musicToggle.hidden = false;
       musicToggle.disabled = false;
-      musicToggle.title = 'সঙ্গীত চালু বা বন্ধ করুন';
+      musicToggle.title = 'Play or pause Shehnai music';
     })
     .catch(() => {
       musicAvailable = false;
       musicToggle.hidden = false;
       musicToggle.disabled = true;
-      musicToggle.title = 'সঙ্গীত চালু করতে এই ফোল্ডারে music.mp3 যোগ করুন';
+      musicToggle.title = 'Upload music.mp3 in this folder to enable audio';
       musicToggle.classList.add('music-unavailable');
     });
 
@@ -113,7 +113,7 @@
 
   const shareButton = document.getElementById('shareInvitation');
   shareButton.addEventListener('click', () => {
-    const shareText = 'শঙ্কু ও শর্মিষ্ঠার শুভ বিবাহের নিমন্ত্রণপত্র: ' + window.location.href;
+    const shareText = 'Bengali wedding invitation: ' + window.location.href;
     const whatsappUrl = 'https://wa.me/?text=' + encodeURIComponent(shareText);
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   });
