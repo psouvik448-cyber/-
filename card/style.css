@@ -181,3 +181,16 @@ body{overflow-x:hidden}
 @media(max-height:750px) and (min-width:768px){
  .profile-panel p:not(.panel-index),.event-date,.event-place{font-size:16px!important}
 }
+
+
+/* FINALE — LUXURY DEVELOPER SIGNATURE CARD */
+.finale-scene{padding-bottom:calc(56px + env(safe-area-inset-bottom))!important}
+.finale-scene .footer-credit{width:min(100%,440px);max-width:440px;margin:18px auto 0;padding:14px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(255,214,107,.45);border-radius:14px;background:rgba(42,4,14,.72);box-shadow:0 8px 24px rgba(28,2,10,.18),inset 0 1px 0 rgba(255,236,186,.07);color:#FFF3DC!important;text-align:center;text-shadow:none!important;pointer-events:auto}
+.finale-scene .credit-label{display:block;color:#F5DDA3;font:500 10px/1.4 "Cinzel",Georgia,serif;letter-spacing:1.8px;text-transform:uppercase}
+.finale-scene .credit-name{display:block;color:#FFD66B;font:700 clamp(17px,4.2vw,20px)/1.25 "Cinzel","Noto Serif Bengali",serif;letter-spacing:1.1px;text-shadow:0 1px 8px rgba(255,214,107,.16)}
+.finale-scene .credit-tagline{margin:0;color:#FFF3DC;opacity:.92;font:400 12.5px/1.65 "Noto Sans Bengali",sans-serif}
+.finale-scene .credit-whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;margin-top:3px;padding:10px 20px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:#1FAF5A;color:#fff!important;font:700 13px/1.2 "Noto Sans Bengali",sans-serif;letter-spacing:.1px;text-decoration:none;text-shadow:none!important;pointer-events:auto;touch-action:manipulation;cursor:pointer;box-shadow:0 3px 10px rgba(9,92,45,.24);transition:background-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.finale-scene .credit-whatsapp:focus-visible{outline:3px solid #FFD66B;outline-offset:3px}
+.finale-scene .whatsapp-icon{width:18px;height:18px;flex:0 0 18px;color:#fff}
+@media(hover:hover){.finale-scene .credit-whatsapp:hover{background:#18984C;transform:translateY(-2px);box-shadow:0 6px 14px rgba(9,92,45,.3)}}
+@media(max-width:767px){.finale-scene{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}.finale-scene .footer-credit{width:min(100%,360px);max-width:360px}}
