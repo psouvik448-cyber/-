@@ -175,3 +175,7 @@ a{color:inherit}
   *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .section-reveal{opacity:1;transform:none}
 }
+
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.event-date-copy{font-size:16px;line-height:2;color:#694d42;margin:0 0 15px}
+.music-toggle:disabled{opacity:.68;cursor:not-allowed}
