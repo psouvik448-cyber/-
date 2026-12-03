@@ -97,3 +97,87 @@ html,body{background:#7a0b26;color:#fff7e8}
 @media(max-width:767px){.scene{padding:48px 18px 72px}.profiles,.events-grid{grid-template-columns:1fr;max-width:470px;max-height:calc(100dvh - 130px);overflow-y:auto;overscroll-behavior:contain;padding:3px 4px 8px}.profile-panel{border-radius:32px 32px 10px 10px}.event-panel{padding:18px 16px}.event-place{min-height:0}.scene:after{font-size:13px;top:7px}.scene:before{inset:8px}.profile-scene .scene-inner,.event-scene .scene-inner{justify-content:flex-start;padding-top:4px}.profile-panel{padding:20px 15px}.profile-panel p:not(.panel-index){font-size:13px}.event-panel h3{font-size:21px}.event-date,.event-place{font-size:13px}.event-actions a{flex:1 1 auto}}
 @media(max-height:750px){.scene{padding-top:36px;padding-bottom:56px}.scene-heading{margin-bottom:10px}.hero-aura{font-size:clamp(50px,8vh,78px)}.countdown-wrap{margin-top:12px}.profile-panel{padding-top:20px;padding-bottom:14px}.invitation-paper{max-height:54dvh}.event-panel{padding:15px}.finale-inner .hosts-block{font-size:21px}.final-rule{margin:10px auto}}
 @media(prefers-reduced-motion:reduce){.hero-aura{animation:none}}
+
+
+/* FINAL READABILITY & CONTRAST PASS */
+:root{
+ --read-ink:#2B0710;
+ --read-crimson:#7A0B26;
+ --read-ivory:#FFF9EE;
+ --read-gold:#FFD66B;
+ --bn-body:"Noto Sans Bengali","Hind Siliguri",sans-serif;
+ --bn-display:"Noto Serif Bengali","Noto Sans Bengali",serif;
+}
+html,body{font-family:var(--bn-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{overflow-x:hidden}
+.kinetic-title{
+ color:var(--read-gold)!important;
+ background:none!important;
+ -webkit-background-clip:initial!important;
+ background-clip:border-box!important;
+ -webkit-text-stroke:0!important;
+ text-shadow:0 2px 10px rgba(35,4,12,.75)!important;
+ font-family:var(--bn-display);
+ font-weight:700;
+}
+.scene.is-revealed .kinetic-title{color:var(--read-gold)!important;background:none!important}
+.hero-inner .kinetic-title span{-webkit-text-stroke:0!important;color:#FFFDF7!important}
+.hero-scene .sacred,.hero-scene .mantra,.hero-scene .hero-date,.hero-scene .countdown-wrap>span,.hero-scene .countdown small,.scroll-cue,
+.finale-scene .hosts-block,.finale-scene .final-address,.finale-scene .closing-line,
+.curtain-center,.curtain-center>p{color:#FFFDF7!important;text-shadow:0 2px 10px rgba(35,4,12,.75)}
+.eyebrow{color:#FFFDF7!important;text-shadow:0 2px 10px rgba(35,4,12,.75);font-family:"Cinzel",var(--bn-body)}
+.ornament,.hero-aura{color:#FFD66B!important}
+.countdown-wrap{background:rgba(45,4,16,.26);border-color:#FFD66B99}
+.countdown-wrap>span,.countdown b,.countdown small,.countdown i{color:#FFFDF7!important;text-shadow:0 2px 8px rgba(35,4,12,.7)}
+.profile-panel,.event-panel,.invitation-paper{
+ background:#FFF9EE!important;color:#2B0710!important;
+}
+.profile-panel{border-color:#BD8A32!important;box-shadow:inset 0 0 0 4px rgba(255,255,255,.7),0 12px 35px #031f2044}
+.profile-panel .panel-index,.event-label,.event-count{color:#7A0B26!important}
+.profile-panel .profile-mark{background:#FFF0D1!important;color:#7A0B26!important;border-color:#BD8A32!important}
+.profile-panel h3,.event-panel h3{color:#7A0B26!important;font-family:var(--bn-display);font-weight:700}
+.profile-panel p:not(.panel-index),.event-date,.event-place{color:#2B0710!important;font:500 clamp(16px,3.8vw,18px)/1.75 var(--bn-body)!important}
+.profile-panel p:not(.panel-index){margin:2px 0}
+.scene-footnote{color:#FFFDF7!important;text-shadow:0 2px 10px rgba(35,4,12,.75)}
+.invitation-paper{
+ background:#FFF9EE!important;color:#2B0710!important;
+ border:3px double #BD8A32!important;
+ box-shadow:inset 0 0 0 6px #fff!important;
+}
+.invitation-paper:before{border-color:#BD8A32!important}
+.paper-mantra,.paper-signoff{color:#7A0B26!important;font-family:var(--bn-display);font-weight:700}
+.paper-salutation,.invitation-paper strong,.paper-apology,.paper-address{color:#7A0B26!important}
+.invitation-paper p{font:500 clamp(16px,3.8vw,18px)/1.85 var(--bn-body)!important;color:#2B0710!important}
+.invitation-paper .paper-mantra,.invitation-paper .paper-salutation,.invitation-paper .paper-apology,.invitation-paper .paper-address{font-family:var(--bn-body)!important;font-weight:700}
+.event-panel{border:3px double #BD8A32!important;box-shadow:inset 0 0 0 5px #fff,0 12px 32px #2b061c55}
+.event-place{border-color:#BD8A32!important}
+.event-actions a,.action-menu button,.curtain-center button{
+ min-height:44px!important;font-family:var(--bn-body)!important;font-weight:700!important;
+ text-shadow:none!important;
+}
+.event-actions a{background:#F5B731!important;color:#2B0710!important;border:1px solid #9A671B!important}
+.event-actions a.calendar-link{background:#DCEED7!important;color:#174B35!important;border-color:#4F8755!important}
+.event-actions a:focus-visible,.action-menu button:focus-visible,.footer-credit a:focus-visible{outline:3px solid #FFD66B;outline-offset:3px}
+.action-menu button:first-child{background:#F5B731!important;color:#2B0710!important;border:1px solid #FFE39A!important}
+.action-menu button:last-child{background:#FFF9EE!important;color:#7A0B26!important;border:1px solid #FFD66B!important}
+.music-toggle{background:#7A0B26!important;color:#FFFDF7!important;border:1px solid #FFD66B!important}
+.footer-credit{color:#FFFDF7!important;text-shadow:0 2px 8px rgba(35,4,12,.7)}
+.footer-credit a{color:#FFD66B!important;min-height:44px!important}
+.curtain-center h2{color:#FFD66B!important;font-family:var(--bn-display);font-weight:700;text-shadow:0 2px 10px rgba(35,4,12,.75)}
+.curtain-center h2 span{color:#FFFDF7!important}
+#goldCanvas{opacity:.35!important}
+.scene-vignette{pointer-events:none}
+.scene{visibility:hidden;opacity:0;pointer-events:none}
+.scene.is-active{visibility:visible;opacity:1;pointer-events:auto}
+@media(max-width:767px){
+ .profile-panel p:not(.panel-index),.event-date,.event-place{font-size:16px!important;line-height:1.75!important}
+ .invitation-paper p{font-size:16px!important;line-height:1.8!important}
+ .event-actions{flex-wrap:wrap}
+ .event-actions a{font-size:14px!important;padding:9px 11px!important}
+ .profile-panel{padding:18px 14px!important}
+ .profile-panel h3,.event-panel h3{font-size:clamp(19px,5vw,23px)!important}
+ .panel-index,.event-label{font-size:10px!important}
+}
+@media(max-height:750px) and (min-width:768px){
+ .profile-panel p:not(.panel-index),.event-date,.event-place{font-size:16px!important}
+}
