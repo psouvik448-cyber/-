@@ -27,7 +27,8 @@
         opacity = 1 - progress * .18;
         fold = progress * .8;
       }
-      page.style.transform = reducedMotion ? 'none' : 'rotateX(' + angle.toFixed(2) + 'deg) translateZ(' + (index === activeIndex ? 0 : -Math.abs(angle) * .08).toFixed(1) + 'px)';
+      const sideTilt = Math.sin(Math.min(1,Math.abs(angle)/58)*Math.PI) * (top < 0 ? 2.2 : -2.2);
+      page.style.transform = reducedMotion ? 'none' : 'rotateX(' + angle.toFixed(2) + 'deg) rotateY(' + sideTilt.toFixed(2) + 'deg) translateZ(' + (index === activeIndex ? 0 : -Math.abs(angle) * .08).toFixed(1) + 'px)';
       page.style.opacity = opacity.toFixed(3);
       page.style.setProperty('--fold', fold.toFixed(3));
       page.style.zIndex = String(100 - Math.abs(index - activeIndex));
@@ -49,8 +50,12 @@
     if (!rafPending) {
       rafPending = true;
       requestAnimationFrame(() => {
-        const h = viewport.clientHeight || window.innerHeight;
-        const idx = clamp(Math.round(viewport.scrollTop / h),0,pages.length-1);
+        const viewTop = viewport.getBoundingClientRect().top;
+        let idx = 0, nearest = Infinity;
+        pages.forEach((page,i) => {
+          const distance = Math.abs(page.getBoundingClientRect().top - viewTop);
+          if (distance < nearest) { nearest = distance; idx = i; }
+        });
         if (idx !== activeIndex) setActive(idx);
         else updatePageEffects();
       });
