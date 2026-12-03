@@ -50,12 +50,18 @@
   const musicToggle = document.getElementById('musicToggle');
   let musicAvailable = false;
 
-  // The selected wedding track is stored in the repository's card/ folder.
-  musicAvailable = true;
-  music.load();
+  // Load the exact uploaded Jodi Jodi MP3 from the repository's raw asset URL.
   musicToggle.hidden = false;
   musicToggle.disabled = false;
   musicToggle.title = 'Play or pause wedding music';
+  music.addEventListener('canplay', () => { musicAvailable = true; });
+  music.addEventListener('error', () => {
+    musicAvailable = false;
+    musicToggle.disabled = true;
+    musicToggle.title = 'Wedding music could not be loaded';
+    musicToggle.classList.add('music-unavailable');
+  });
+  music.load();
 
   const playMusic = async () => {
     if (!musicAvailable) return;
