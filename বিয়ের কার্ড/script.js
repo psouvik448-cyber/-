@@ -54,7 +54,13 @@
   // A HEAD check avoids assigning a missing audio URL on GitHub Pages.
   fetch('./music.mp3', { method: 'HEAD', cache: 'no-store' })
     .then(response => {
-      if (!response.ok) {\n        musicToggle.hidden = false;\n        musicToggle.disabled = true;\n        musicToggle.title = 'Upload music.mp3 in this folder to enable audio';\n        musicToggle.classList.add('music-unavailable');\n        return;\n      }
+      if (!response.ok) {
+        musicToggle.hidden = false;
+        musicToggle.disabled = true;
+        musicToggle.title = 'Upload music.mp3 in this folder to enable audio';
+        musicToggle.classList.add('music-unavailable');
+        return;
+      }
       music.src = './music.mp3';
       music.load();
       musicAvailable = true;
