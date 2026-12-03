@@ -144,19 +144,28 @@
     toast.textContent = message; toast.classList.add('show');
     clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'),2600);
   }
+  const petalColors = ['#e6a02f','#d94b48','#f0c35e','#c83d52','#e88b35'];
+  function createPetal(i, ambient) {
+    const petal = document.createElement('span');
+    petal.className = 'petal';
+    petal.style.setProperty('--x',(4+Math.random()*92)+'vw');
+    petal.style.setProperty('--size',(ambient ? 6 : 7)+Math.random()*(ambient ? 6 : 8)+'px');
+    petal.style.setProperty('--duration',(ambient ? 8 : 2.4)+Math.random()*(ambient ? 5 : 1.8)+'s');
+    petal.style.setProperty('--drift',((Math.random()-.5)*(ambient ? 70 : 150))+'px');
+    petal.style.setProperty('--spin',((Math.random()-.5)*900)+'deg');
+    petal.style.setProperty('--petal-color',petalColors[i%petalColors.length]);
+    if (ambient) petal.style.opacity = '.48';
+    document.body.appendChild(petal);
+    window.setTimeout(() => petal.remove(),ambient ? 14000 : 4600);
+  }
+  // A few delicate petals drift down on entry; the total remains lightweight.
+  for (let i=0;i<5;i++) {
+    window.setTimeout(() => createPetal(i,true),i*850);
+  }
   function petalBurst() {
-    const colors = ['#e6a02f','#d94b48','#f0c35e','#c83d52','#e88b35'];
+    document.querySelectorAll('.petal').forEach(p => p.remove());
     for (let i=0;i<12;i++) {
-      const petal = document.createElement('span');
-      petal.className = 'petal';
-      petal.style.setProperty('--x',(4+Math.random()*92)+'vw');
-      petal.style.setProperty('--size',(7+Math.random()*8)+'px');
-      petal.style.setProperty('--duration',(2.4+Math.random()*1.8)+'s');
-      petal.style.setProperty('--drift',((Math.random()-.5)*150)+'px');
-      petal.style.setProperty('--spin',((Math.random()-.5)*900)+'deg');
-      petal.style.setProperty('--petal-color',colors[i%colors.length]);
-      document.body.appendChild(petal);
-      window.setTimeout(() => petal.remove(),4600);
+      createPetal(i,false);
     }
     showToast('আপনাদের আশীর্বাদ ও ভালোবাসার জন্য ধন্যবাদ!');
   }
