@@ -50,31 +50,12 @@
   const musicToggle = document.getElementById('musicToggle');
   let musicAvailable = false;
 
-  // Upload music.mp3 in this same folder to enable the optional Shehnai track.
-  // A HEAD check avoids assigning a missing audio URL on GitHub Pages.
-  fetch('./music.mp3', { method: 'HEAD', cache: 'no-store' })
-    .then(response => {
-      if (!response.ok) {
-        musicToggle.hidden = false;
-        musicToggle.disabled = true;
-        musicToggle.title = 'Upload music.mp3 in this folder to enable audio';
-        musicToggle.classList.add('music-unavailable');
-        return;
-      }
-      music.src = './music.mp3';
-      music.load();
-      musicAvailable = true;
-      musicToggle.hidden = false;
-      musicToggle.disabled = false;
-      musicToggle.title = 'Play or pause Shehnai music';
-    })
-    .catch(() => {
-      musicAvailable = false;
-      musicToggle.hidden = false;
-      musicToggle.disabled = true;
-      musicToggle.title = 'Upload music.mp3 in this folder to enable audio';
-      musicToggle.classList.add('music-unavailable');
-    });
+  // The selected wedding track is stored in the repository's card/ folder.
+  musicAvailable = true;
+  music.load();
+  musicToggle.hidden = false;
+  musicToggle.disabled = false;
+  musicToggle.title = 'Play or pause wedding music';
 
   const playMusic = async () => {
     if (!musicAvailable) return;
@@ -117,10 +98,4 @@
     link.href = 'https://calendar.google.com/calendar/render?' + params.toString();
   });
 
-  const shareButton = document.getElementById('shareInvitation');
-  shareButton.addEventListener('click', () => {
-    const shareText = 'Bengali wedding invitation: ' + window.location.href;
-    const whatsappUrl = 'https://wa.me/?text=' + encodeURIComponent(shareText);
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-  });
 })();
