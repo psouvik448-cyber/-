@@ -27,7 +27,8 @@ a{color:inherit}
 .opening-screen:after{inset:25px;border-color:#f3d58d55}
 .opening-content{position:relative;z-index:3;text-align:center;width:min(90%,540px);padding:30px 15px;transition:opacity .45s,transform .6s}
 .is-opening .opening-content{opacity:0;transform:scale(.94)}
-.opening-mandala{width:145px;height:145px;color:var(--gold);animation:mandalaTurn 50s linear infinite}
+.opening-swastik-medallion{width:155px;height:155px;overflow:visible;filter:drop-shadow(0 5px 15px #d4af3744);animation:swastikAura 3.8s ease-in-out infinite}
+@keyframes swastikAura{0%,100%{filter:drop-shadow(0 3px 9px #d4af3733)}50%{filter:drop-shadow(0 4px 20px #f3d58d99)}}
 @keyframes mandalaTurn{to{transform:rotate(360deg)}}
 .invocation{font-size:clamp(17px,4vw,22px);margin:14px 0;color:var(--gold-pale)}
 .opening-rule,.footer-divider{display:flex;align-items:center;justify-content:center;gap:13px;color:var(--gold);margin:18px auto}

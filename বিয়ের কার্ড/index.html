@@ -20,14 +20,30 @@
   <div class="opening-screen" id="openingScreen" role="dialog" aria-modal="true" aria-labelledby="openingTitle">
     <div class="curtain curtain-left"></div><div class="curtain curtain-right"></div>
     <div class="opening-content">
-      <svg class="opening-mandala" viewBox="0 0 200 200" aria-hidden="true">
-        <g fill="none" stroke="currentColor" stroke-width="1.2">
-          <circle cx="100" cy="100" r="83"/><circle cx="100" cy="100" r="69"/><circle cx="100" cy="100" r="42"/>
-          <path d="M100 12 C119 39 119 61 100 78 C81 61 81 39 100 12Z M188 100 C161 119 139 119 122 100 C139 81 161 81 188 100Z M100 188 C81 161 81 139 100 122 C119 139 119 161 100 188Z M12 100 C39 81 61 81 78 100 C61 119 39 119 12 100Z"/>
-          <path d="M41 41 Q100 68 159 41 Q132 100 159 159 Q100 132 41 159 Q68 100 41 41Z"/>
-          <path d="M100 24L108 92L176 100L108 108L100 176L92 108L24 100L92 92Z"/>
+      <svg class="opening-swastik-medallion" viewBox="0 0 200 200" role="img" aria-label="মঙ্গলময় স্বস্তিক চিহ্ন">
+        <defs>
+          <radialGradient id="swastikGold" cx="35%" cy="28%" r="75%">
+            <stop offset="0" stop-color="#fff4c7"/>
+            <stop offset=".42" stop-color="#f3d58d"/>
+            <stop offset=".78" stop-color="#c39432"/>
+            <stop offset="1" stop-color="#8b5b19"/>
+          </radialGradient>
+          <filter id="swastikGlow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="3.2" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <g fill="none" stroke="url(#swastikGold)">
+          <circle cx="100" cy="100" r="91" stroke-width="1.4"/>
+          <circle cx="100" cy="100" r="82" stroke-width=".8" opacity=".8"/>
+          <circle cx="100" cy="100" r="69" stroke-width="1" stroke-dasharray="1.5 5"/>
+          <path d="M100 7l4 9-4 9-4-9z M193 100l-9 4-9-4 9-4z M100 193l-4-9 4-9 4 9z M7 100l9-4 9 4-9 4z" fill="url(#swastikGold)" stroke="none"/>
+          <path d="M100 27l7 18-7 18-7-18z M173 100l-18 7-18-7 18-7z M100 173l-7-18 7-18 7 18z M27 100l18-7 18 7-18 7z" stroke-width=".8" opacity=".8"/>
         </g>
-        <circle cx="100" cy="100" r="7" fill="currentColor"/>
+        <circle cx="100" cy="100" r="55" fill="#4a0b14" fill-opacity=".45" stroke="url(#swastikGold)" stroke-width="1.5"/>
+        <path d="M82 47 V82 H153 V118 H118 V153 H82 V118 H47 V82 H82 V47"
+          fill="none" stroke="url(#swastikGold)" stroke-width="19" stroke-linecap="square" stroke-linejoin="miter" filter="url(#swastikGlow)"/>
+        <circle cx="100" cy="100" r="4" fill="#fff0c8"/>
       </svg>
       <p class="invocation">শ্রী শ্রী প্রজাপতয়ে নমঃ</p>
       <span class="opening-rule"><i></i> ✦ <i></i></span>
