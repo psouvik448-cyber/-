@@ -27,8 +27,20 @@ a{color:inherit}
 .opening-screen:after{inset:25px;border-color:#f3d58d55}
 .opening-content{position:relative;z-index:3;text-align:center;width:min(90%,540px);padding:30px 15px;transition:opacity .45s,transform .6s}
 .is-opening .opening-content{opacity:0;transform:scale(.94)}
-.opening-swastik-medallion{width:155px;height:155px;overflow:visible;filter:drop-shadow(0 5px 15px #d4af3744);animation:swastikAura 3.8s ease-in-out infinite}
-@keyframes swastikAura{0%,100%{filter:drop-shadow(0 3px 9px #d4af3733)}50%{filter:drop-shadow(0 4px 20px #f3d58d99)}}
+.opening-swastik-medallion{width:clamp(158px,42vw,184px);height:auto;overflow:visible;filter:drop-shadow(0 7px 17px #d4af3744);animation:swastikAura 4.8s ease-in-out infinite;isolation:isolate}
+.medallion-orbit{transform-box:fill-box;transform-origin:center;animation:medallionOrbit 42s linear infinite}
+.medallion-inner-ring{transform-box:fill-box;transform-origin:center;animation:ringBreath 5.6s ease-in-out infinite}
+.swastik-symbol{transform-box:fill-box;transform-origin:center;animation:symbolLift 4.8s ease-in-out infinite}
+.swastik-face{stroke-dasharray:420;stroke-dashoffset:0;animation:goldSweep 6.5s ease-in-out infinite}
+.swastik-highlight{animation:highlightPass 6.5s ease-in-out infinite}
+.swastik-center{transform-box:fill-box;transform-origin:center;animation:centerPulse 3.6s ease-in-out infinite}
+@keyframes swastikAura{0%,100%{filter:drop-shadow(0 4px 10px #d4af3733)}50%{filter:drop-shadow(0 7px 25px #f3d58d99)}}
+@keyframes medallionOrbit{to{transform:rotate(360deg)}}
+@keyframes ringBreath{0%,100%{opacity:.82;stroke-width:1.4}50%{opacity:1;stroke-width:2.1}}
+@keyframes symbolLift{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.5px) scale(1.018)}}
+@keyframes goldSweep{0%,22%,100%{stroke-dashoffset:420}58%,78%{stroke-dashoffset:0}}
+@keyframes highlightPass{0%,18%,100%{opacity:.12}52%,68%{opacity:.72}}
+@keyframes centerPulse{0%,100%{transform:scale(.9);opacity:.78}50%{transform:scale(1.12);opacity:1}}
 @keyframes mandalaTurn{to{transform:rotate(360deg)}}
 .invocation{font-size:clamp(17px,4vw,22px);margin:14px 0;color:var(--gold-pale)}
 .opening-rule,.footer-divider{display:flex;align-items:center;justify-content:center;gap:13px;color:var(--gold);margin:18px auto}
@@ -175,6 +187,7 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .section-reveal{opacity:1;transform:none}
+  .medallion-orbit,.medallion-inner-ring,.swastik-symbol,.swastik-face,.swastik-highlight,.swastik-center{animation:none!important}
 }
 
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
