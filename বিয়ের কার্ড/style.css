@@ -34,6 +34,9 @@ a{color:inherit}
 .swastik-face{stroke-dasharray:420;stroke-dashoffset:0;animation:goldSweep 6.5s ease-in-out infinite}
 .swastik-highlight{animation:highlightPass 6.5s ease-in-out infinite}
 .swastik-center{transform-box:fill-box;transform-origin:center;animation:centerPulse 3.6s ease-in-out infinite}
+.swastik-dots circle{transform-box:fill-box;transform-origin:center;animation:dotGleam 4.8s ease-in-out infinite}
+.swastik-dots circle:nth-child(2){animation-delay:.25s}.swastik-dots circle:nth-child(3){animation-delay:.5s}.swastik-dots circle:nth-child(4){animation-delay:.75s}
+@keyframes dotGleam{0%,100%{opacity:.72;transform:scale(.92)}50%{opacity:1;transform:scale(1.12)}}
 @keyframes swastikAura{0%,100%{filter:drop-shadow(0 4px 10px #d4af3733)}50%{filter:drop-shadow(0 7px 25px #f3d58d99)}}
 @keyframes medallionOrbit{to{transform:rotate(360deg)}}
 @keyframes ringBreath{0%,100%{opacity:.82;stroke-width:1.4}50%{opacity:1;stroke-width:2.1}}
@@ -187,7 +190,7 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .section-reveal{opacity:1;transform:none}
-  .medallion-orbit,.medallion-inner-ring,.swastik-symbol,.swastik-face,.swastik-highlight,.swastik-center{animation:none!important}
+  .medallion-orbit,.medallion-inner-ring,.swastik-symbol,.swastik-face,.swastik-highlight,.swastik-center{animation:none!important},.swastik-dots circle{animation:none!important}
 }
 
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}

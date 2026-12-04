@@ -57,11 +57,15 @@
         <circle class="medallion-inner-ring" cx="100" cy="100" r="72" fill="#4a0b14" fill-opacity=".62" stroke="url(#swastikEdge)" stroke-width="1.6"/>
         <circle cx="100" cy="100" r="64" fill="none" stroke="#f4d58c" stroke-width=".65" stroke-dasharray="2 5" opacity=".72"/>
         <g class="swastik-symbol" filter="url(#swastikShadow)">
-          <path class="swastik-depth" d="M100 100 V42 H150 V72 M100 100 H158 V150 H128 M100 100 V158 H50 V128 M100 100 H42 V50 H72" fill="none" stroke="#754713" stroke-width="23" stroke-linecap="square" stroke-linejoin="round"/>
-          <path class="swastik-face" d="M100 100 V42 H150 V72 M100 100 H158 V150 H128 M100 100 V158 H50 V128 M100 100 H42 V50 H72" fill="none" stroke="url(#swastikGold)" stroke-width="17" stroke-linecap="square" stroke-linejoin="round"/>
-          <path class="swastik-highlight" d="M100 100 V42 H150 V72 M100 100 H158 V150 H128 M100 100 V158 H50 V128 M100 100 H42 V50 H72" fill="none" stroke="#fff4ca" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" opacity=".5"/>
+          <!-- Four equal arms; every terminal turns right at a true 90-degree angle. -->
+          <path class="swastik-depth" d="M100 100 V45 H155 V67 M100 100 H155 V155 H133 M100 100 V155 H45 V133 M100 100 H45 V45 H67" fill="none" stroke="#754713" stroke-width="23" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path class="swastik-face" d="M100 100 V45 H155 V67 M100 100 H155 V155 H133 M100 100 V155 H45 V133 M100 100 H45 V45 H67" fill="none" stroke="url(#swastikGold)" stroke-width="17" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path class="swastik-highlight" d="M100 100 V45 H155 V67 M100 100 H155 V155 H133 M100 100 V155 H45 V133 M100 100 H45 V45 H67" fill="none" stroke="#fff4ca" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" opacity=".5"/>
         </g>
-        <circle class="swastik-center" cx="100" cy="100" r="5" fill="#fff2c7" stroke="#a56d23" stroke-width="1.4"/>
+        <g class="swastik-dots" fill="url(#swastikGold)" stroke="#8b571b" stroke-width="1">
+          <circle cx="72" cy="72" r="3.4"/><circle cx="128" cy="72" r="3.4"/>
+          <circle cx="128" cy="128" r="3.4"/><circle cx="72" cy="128" r="3.4"/>
+        </g>
       </svg>
       <p class="invocation">শ্রী শ্রী প্রজাপতয়ে নমঃ</p>
       <span class="opening-rule"><i></i> ✦ <i></i></span>
