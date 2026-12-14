@@ -1297,7 +1297,7 @@ img {
 .family-details {
   font-size: 14px;
   line-height: 2.05;
-  color: var(--ink);
+  color: #B91C1C;
   overflow-wrap: anywhere;
 }
 
@@ -1410,7 +1410,7 @@ img {
   font-size: 16px;
   line-height: 2.25;
   text-align: justify;
-  color: var(--ink);
+  color: #B91C1C;
 }
 
 .letter-body p {
@@ -1539,7 +1539,7 @@ img {
 .event-date-copy {
   font-size: 16px;
   line-height: 2;
-  color: var(--ink);
+  color: #B91C1C;
   margin: 0 0 14px;
 }
 
@@ -1562,7 +1562,7 @@ img {
   font-size: 14px;
   line-height: 1.9;
   margin: 0;
-  color: var(--ink);
+  color: #B91C1C;
 }
 
 .event-actions {
