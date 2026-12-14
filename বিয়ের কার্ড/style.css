@@ -221,6 +221,40 @@ img {
   height: clamp(66px, 14vw, 114px);
 }
 
+.photo-floral-corner {
+  position: absolute;
+  width: clamp(110px, 24vw, 185px);
+  height: auto;
+  mix-blend-mode: multiply;
+  opacity: 0.94;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at 0% 0%, #000 54%, transparent 86%);
+  mask-image: radial-gradient(circle at 0% 0%, #000 54%, transparent 86%);
+}
+
+.photo-floral-corner.corner-tl {
+  top: 0;
+  left: 0;
+  animation: cornerFlowerSway 7s ease-in-out infinite;
+}
+
+.photo-floral-corner.corner-tr {
+  top: 0;
+  right: 0;
+  transform: scaleX(-1);
+  animation: cornerFlowerSwayRight 7s ease-in-out -2.4s infinite;
+}
+
+@keyframes cornerFlowerSway {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03) rotate(1deg); }
+}
+
+@keyframes cornerFlowerSwayRight {
+  0%, 100% { transform: scaleX(-1) scale(1); }
+  50% { transform: scaleX(-1) scale(1.03) rotate(1deg); }
+}
+
 .corner-tl { top: 6px; left: 6px; }
 .corner-tr { top: 6px; right: 6px; transform: scaleX(-1); }
 .corner-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
@@ -315,21 +349,36 @@ img {
   left: 50%;
   transform: translate3d(-50%, 0, 0);
   width: min(100%, 720px);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: block;
   z-index: 2;
   pointer-events: none;
   will-change: transform, opacity;
   transition: opacity 0.45s ease, transform 0.65s ease;
 }
 
-.opening-toran svg {
+.opening-toran.photo-toran img {
   width: 100%;
-  height: auto;
+  max-height: clamp(72px, 13vh, 116px);
+  object-fit: cover;
+  object-position: center bottom;
+  -webkit-mask-image: linear-gradient(180deg, #000 54%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 54%, transparent 100%);
 }
 
-.opening-toran svg:nth-child(even) .anim-garland-swing {
-  animation-delay: -2.2s;
+.photo-events-garland {
+  display: block !important;
+  max-width: 560px !important;
+  margin: -10px auto 28px !important;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 10px 26px rgba(91, 11, 27, 0.16);
+}
+
+.photo-events-garland img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .is-opening .opening-toran {
@@ -572,7 +621,10 @@ img {
   place-items: center;
   overflow: hidden;
   padding: 94px clamp(26px, 7vw, 68px) 78px;
-  background: radial-gradient(ellipse at 50% 42%, var(--maroon) 0%, #3F0813 55%, var(--burgundy) 100%);
+  background:
+    radial-gradient(circle at 22% 24%, rgba(243, 213, 141, 0.14) 0%, transparent 32%),
+    radial-gradient(circle at 78% 28%, rgba(243, 213, 141, 0.12) 0%, transparent 30%),
+    radial-gradient(ellipse at 50% 42%, var(--maroon) 0%, #3F0813 55%, var(--burgundy) 100%);
   color: var(--gold-pale);
   text-align: center;
 }
@@ -621,14 +673,15 @@ img {
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  opacity: 0.42;
+  opacity: 0.62;
+  filter: saturate(1.08) contrast(1.05);
 }
 
 .hero-arch-backdrop::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 52%, rgba(43, 7, 16, 0.84) 0%, rgba(56, 8, 18, 0.62) 58%, rgba(43, 7, 16, 0.45) 100%);
+  background: radial-gradient(ellipse at 50% 54%, rgba(36, 4, 12, 0.84) 0%, rgba(43, 7, 16, 0.56) 54%, rgba(43, 7, 16, 0.22) 100%);
 }
 
 .hero-mandala {

@@ -13,18 +13,30 @@
       </svg>
 
       <svg class="stage-arch-lights" viewBox="0 0 320 340" aria-hidden="true" preserveAspectRatio="none">
-        <path d="M16 332 V76 C16 30 56 14 160 14 C264 14 304 30 304 76 V332" fill="none" stroke="#C69A45" stroke-width="2.4" opacity="0.72"/>
-        <path d="M24 332 V82 C24 38 62 22 160 22 C258 22 296 38 296 82 V332" fill="none" stroke="#C69A45" stroke-width="1" stroke-dasharray="4 5" opacity="0.55"/>
+        <defs>
+          <radialGradient id="bokehGold" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFBE6" stop-opacity="0.95"/>
+            <stop offset="45%" stop-color="#FDE68A" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="bokehRose" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF0F5" stop-opacity="0.9"/>
+            <stop offset="45%" stop-color="#FDA4AF" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#FDA4AF" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <path d="M16 332 V76 C16 30 56 14 160 14 C264 14 304 30 304 76 V332" fill="none" stroke="#C69A45" stroke-width="1.6" opacity="0.68"/>
+        <path d="M24 332 V82 C24 38 62 22 160 22 C258 22 296 38 296 82 V332" fill="none" stroke="#C69A45" stroke-width="0.8" stroke-dasharray="3 5" opacity="0.5"/>
         <g class="stage-lights-odd">
-          <circle cx="48" cy="48" r="3.4" fill="#FFE58F"/>
-          <circle cx="112" cy="22" r="3.6" fill="#FFE58F"/>
-          <circle cx="208" cy="22" r="3.6" fill="#FFE58F"/>
-          <circle cx="272" cy="48" r="3.4" fill="#FFE58F"/>
+          <circle cx="48" cy="48" r="10" fill="url(#bokehGold)"/>
+          <circle cx="112" cy="22" r="11" fill="url(#bokehGold)"/>
+          <circle cx="208" cy="22" r="11" fill="url(#bokehGold)"/>
+          <circle cx="272" cy="48" r="10" fill="url(#bokehGold)"/>
         </g>
         <g class="stage-lights-even">
-          <circle cx="78" cy="30" r="3.2" fill="#FDA4AF"/>
-          <circle cx="160" cy="18" r="3.8" fill="#FFF4CA"/>
-          <circle cx="242" cy="30" r="3.2" fill="#FDA4AF"/>
+          <circle cx="78" cy="30" r="9" fill="url(#bokehRose)"/>
+          <circle cx="160" cy="18" r="12" fill="url(#bokehGold)"/>
+          <circle cx="242" cy="30" r="9" fill="url(#bokehRose)"/>
         </g>
       </svg>
 
