@@ -147,12 +147,14 @@
   };
 
   if (openButton && openingScreen) {
+    document.body.classList.add('is-curtain-locked');
     openButton.addEventListener('click', () => {
+      document.body.classList.remove('is-curtain-locked');
       openingScreen.classList.add('is-opening');
-      window.setTimeout(() => openingScreen.setAttribute('hidden', ''), 1500);
+      window.setTimeout(() => openingScreen.setAttribute('hidden', ''), 1320);
       playMusic();
       if (typeof window.triggerFlowerShower === 'function') {
-        window.triggerFlowerShower(window.innerWidth / 2, window.innerHeight * 0.45, 45);
+        window.triggerFlowerShower(window.innerWidth / 2, window.innerHeight * 0.45, 36);
       }
     });
   }
@@ -197,6 +199,13 @@
   };
 
   if (scenes.length > 0 && 'IntersectionObserver' in window) {
+    const sceneViewObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        entry.target.classList.toggle('is-in-view', entry.isIntersecting);
+      });
+    }, { rootMargin: '120px 0px 120px 0px' });
+    scenes.forEach(sec => sceneViewObserver.observe(sec));
+
     const sceneObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -205,13 +214,15 @@
           if (entry.target.id === 'hosts' && !finaleAutoShowered) {
             finaleAutoShowered = true;
             if (typeof window.triggerFlowerShower === 'function') {
-              window.triggerFlowerShower(window.innerWidth / 2, window.innerHeight * 0.35, 36);
+              window.triggerFlowerShower(window.innerWidth / 2, window.innerHeight * 0.35, 34);
             }
           }
         }
       });
     }, { threshold: 0.35 });
     scenes.forEach(sec => sceneObserver.observe(sec));
+  } else {
+    scenes.forEach(sec => sec.classList.add('is-in-view'));
   }
   setSceneIndicator(0);
 

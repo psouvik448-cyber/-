@@ -246,7 +246,7 @@
   /**
    * Creates an animated SVG border overlay around a target container.
    */
-  const createCornerLayer = (variant = 'gold') => {
+  const createCornerLayer = (variant = 'gold', includeSideVines = true) => {
     const layer = document.createElement('div');
     layer.className = `animated-border-layer border-${variant}`;
     layer.setAttribute('aria-hidden', 'true');
@@ -262,29 +262,31 @@
       layer.appendChild(svg);
     });
 
-    // Side blooming floral vine rails (left & right)
-    ['left', 'right'].forEach(side => {
-      const rail = el('svg', {
-        class: `border-vine-rail rail-${side}`,
-        viewBox: '0 0 44 400',
-        preserveAspectRatio: 'none'
-      }, [
-        el('path', {
-          class: 'vine-stem',
-          d: 'M22 0 C12 50 32 100 22 150 C12 200 32 250 22 300 C12 350 32 380 22 400',
-          fill: 'none',
-          stroke: 'url(#artGold)',
-          'stroke-width': '1.8'
-        }),
-        el('use', { href: '#motif-leaf-pair', x: '4', y: '48', width: '34', height: '24' }),
-        el('use', { href: '#motif-marigold', x: '8', y: '95', width: '28', height: '28' }),
-        el('use', { href: '#motif-leaf-pair', x: '6', y: '168', width: '34', height: '24' }),
-        el('use', { href: '#motif-lotus', x: '4', y: '210', width: '36', height: '28' }),
-        el('use', { href: '#motif-leaf-pair', x: '5', y: '286', width: '34', height: '24' }),
-        el('use', { href: '#motif-jasmine', x: '10', y: '332', width: '24', height: '24' })
-      ]);
-      layer.appendChild(rail);
-    });
+    if (includeSideVines) {
+      // Side blooming floral vine rails (preserved aspect ratio, zero distortion)
+      ['left', 'right'].forEach(side => {
+        const rail = el('svg', {
+          class: `border-vine-rail rail-${side}`,
+          viewBox: '0 0 44 400',
+          preserveAspectRatio: 'xMidYMid slice'
+        }, [
+          el('path', {
+            class: 'vine-stem',
+            d: 'M22 0 C14 50 30 100 22 150 C14 200 30 250 22 300 C14 350 30 380 22 400',
+            fill: 'none',
+            stroke: '#C69A45',
+            'stroke-width': '1.6'
+          }),
+          el('use', { href: '#motif-leaf-pair', x: '6', y: '52', width: '32', height: '24' }),
+          el('use', { href: '#motif-marigold', x: '9', y: '98', width: '26', height: '26' }),
+          el('use', { href: '#motif-leaf-pair', x: '6', y: '168', width: '32', height: '24' }),
+          el('use', { href: '#motif-lotus', x: '5', y: '212', width: '34', height: '26' }),
+          el('use', { href: '#motif-leaf-pair', x: '6', y: '286', width: '32', height: '24' }),
+          el('use', { href: '#motif-jasmine', x: '11', y: '334', width: '22', height: '22' })
+        ]);
+        layer.appendChild(rail);
+      });
+    }
 
     return layer;
   };
@@ -295,10 +297,10 @@
   const mountAnimatedBorders = () => {
     mountSvgSpriteLibrary();
 
-    // 1. Opening screen: hanging floral garlands + glowing pradips + corner filigree
+    // 1. Opening screen: hanging floral garlands + 4 clean corner filigree brackets
     const opening = document.getElementById('openingScreen');
     if (opening && !opening.querySelector('.animated-border-layer')) {
-      opening.appendChild(createCornerLayer('royal'));
+      opening.appendChild(createCornerLayer('royal', false));
       const toran = document.createElement('div');
       toran.className = 'opening-toran';
       toran.setAttribute('aria-hidden', 'true');
@@ -352,7 +354,7 @@
   };
 
   /**
-   * Smooth GPU-friendly Canvas Petal & Golden Particle System
+   * Smooth GPU-friendly Canvas Petal & Golden Particle System using cached sprites.
    */
   const initPetalAndParticleEngine = () => {
     const canvas = document.getElementById('petalCanvas');
@@ -362,12 +364,12 @@
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -382,46 +384,75 @@
       { fill: '#FFF4CA', stroke: '#C69A45', type: 'spark' }
     ];
 
+    // Pre-render each cartoon petal onto a 32x32 offscreen canvas once for 60 FPS mobile blitting
+    const sprites = PETAL_COLORS.map(cfg => {
+      const c = document.createElement('canvas');
+      c.width = 32;
+      c.height = 32;
+      const sctx = c.getContext('2d');
+      if (sctx) {
+        sctx.translate(16, 16);
+        if (cfg.type === 'spark') {
+          sctx.fillStyle = cfg.fill;
+          sctx.beginPath();
+          sctx.arc(0, 0, 6, 0, Math.PI * 2);
+          sctx.fill();
+        } else {
+          const s = 12;
+          sctx.fillStyle = cfg.fill;
+          sctx.strokeStyle = cfg.stroke;
+          sctx.lineWidth = 1.6;
+          sctx.beginPath();
+          sctx.moveTo(0, -s);
+          sctx.bezierCurveTo(s * 0.95, -s * 0.4, s * 0.85, s * 0.85, 0, s);
+          sctx.bezierCurveTo(-s * 0.85, s * 0.85, -s * 0.95, -s * 0.4, 0, -s);
+          sctx.fill();
+          sctx.stroke();
+        }
+      }
+      return { canvas: c, isSpark: cfg.type === 'spark' };
+    });
+
     const makeParticle = (burst = false, bx = 0, by = 0) => {
-      const pick = PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)];
-      const isSpark = pick.type === 'spark';
+      const idx = Math.floor(Math.random() * sprites.length);
+      const isSpark = sprites[idx].isSpark;
       if (burst) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = 2.2 + Math.random() * 5.2;
+        const speed = 2.2 + Math.random() * 5.0;
         return {
           x: bx,
           y: by,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed - 2.6,
-          size: isSpark ? 2.8 + Math.random() * 2.4 : 6 + Math.random() * 6,
+          scale: isSpark ? 0.35 + Math.random() * 0.25 : 0.48 + Math.random() * 0.45,
           rot: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.08,
+          vRot: (Math.random() - 0.5) * 0.075,
           swayPhase: Math.random() * Math.PI * 2,
           swaySpeed: 0.02 + Math.random() * 0.025,
           opacity: 0.92,
           gravity: isSpark ? 0.045 : 0.065,
           burst: true,
-          ...pick
+          spriteIdx: idx
         };
       }
       return {
         x: Math.random() * width,
         y: Math.random() * -height * 0.35 - 15,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: isSpark ? 0.45 + Math.random() * 0.55 : 0.75 + Math.random() * 0.9,
-        size: isSpark ? 2.2 + Math.random() * 2 : 5.5 + Math.random() * 5,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: isSpark ? 0.45 + Math.random() * 0.45 : 0.72 + Math.random() * 0.82,
+        scale: isSpark ? 0.3 + Math.random() * 0.22 : 0.45 + Math.random() * 0.4,
         rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.03,
+        vRot: (Math.random() - 0.5) * 0.025,
         swayPhase: Math.random() * Math.PI * 2,
-        swaySpeed: 0.015 + Math.random() * 0.02,
-        opacity: isSpark ? 0.68 : 0.76,
+        swaySpeed: 0.015 + Math.random() * 0.018,
+        opacity: isSpark ? 0.65 : 0.74,
         gravity: 0,
         burst: false,
-        ...pick
+        spriteIdx: idx
       };
     };
 
-    const baseCount = width < 640 ? 16 : 26;
+    const baseCount = width < 640 ? 12 : 20;
     const particles = [];
     for (let i = 0; i < baseCount; i += 1) {
       const p = makeParticle(false);
@@ -430,44 +461,28 @@
     }
 
     const drawPetal = (p) => {
-      ctx.save();
+      const sp = sprites[p.spriteIdx].canvas;
+      const drawSize = 32 * p.scale;
       ctx.globalAlpha = Math.max(0, p.opacity);
+      ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);
-
-      if (p.type === 'spark') {
-        ctx.fillStyle = p.fill;
-        ctx.beginPath();
-        ctx.arc(0, 0, p.size, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        const s = p.size;
-        ctx.fillStyle = p.fill;
-        ctx.strokeStyle = p.stroke;
-        ctx.lineWidth = 0.85;
-        ctx.beginPath();
-        ctx.moveTo(0, -s);
-        ctx.bezierCurveTo(s * 0.95, -s * 0.4, s * 0.85, s * 0.85, 0, s);
-        ctx.bezierCurveTo(-s * 0.85, s * 0.85, -s * 0.95, -s * 0.4, 0, -s);
-        ctx.fill();
-        ctx.stroke();
-      }
+      ctx.drawImage(sp, -drawSize * 0.5, -drawSize * 0.5, drawSize, drawSize);
       ctx.restore();
     };
 
-    window.triggerFlowerShower = (originX = width / 2, originY = height * 0.42, count = 42) => {
+    window.triggerFlowerShower = (originX = width / 2, originY = height * 0.42, count = 36) => {
       if (reducedMotion) return;
-      const cap = Math.min(count, 60);
+      const cap = Math.min(count, 48);
       for (let i = 0; i < cap; i += 1) {
-        if (particles.length < 130) {
+        if (particles.length < 90) {
           particles.push(makeParticle(true, originX, originY));
         }
       }
     };
 
     if (reducedMotion) {
-      // Static gentle motif placement for reduced-motion users
-      particles.slice(0, 10).forEach(drawPetal);
+      particles.slice(0, 8).forEach(drawPetal);
       return;
     }
 
@@ -485,15 +500,15 @@
         if (p.burst) {
           p.vy += p.gravity;
           p.vx *= 0.992;
-          p.x += p.vx + Math.sin(p.swayPhase) * 0.45;
+          p.x += p.vx + Math.sin(p.swayPhase) * 0.42;
           p.y += p.vy;
-          p.opacity -= 0.0045;
+          p.opacity -= 0.005;
           if (p.opacity <= 0.02 || p.y > height + 30) {
             particles.splice(i, 1);
             continue;
           }
         } else {
-          p.x += p.vx + Math.sin(p.swayPhase) * 0.55;
+          p.x += p.vx + Math.sin(p.swayPhase) * 0.5;
           p.y += p.vy;
           if (p.y > height + 24) {
             p.y = -18;
@@ -505,6 +520,7 @@
         p.rot += p.vRot;
         drawPetal(p);
       }
+      ctx.globalAlpha = 1;
 
       rafId = window.requestAnimationFrame(tick);
     };

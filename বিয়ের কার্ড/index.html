@@ -46,13 +46,13 @@
               <stop offset=".5" stop-color="#8b571b"/>
               <stop offset="1" stop-color="#f8d77f"/>
             </linearGradient>
-            <filter id="swastikShadow" x="-60%" y="-60%" width="220%" height="220%">
-              <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="shadow"/>
-              <feOffset dy="3" dx="1"/>
-              <feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer>
-              <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
+            <radialGradient id="swastikAuraGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f3d58d" stop-opacity="0.34"/>
+              <stop offset="65%" stop-color="#c69a45" stop-opacity="0.1"/>
+              <stop offset="100%" stop-color="#c69a45" stop-opacity="0"/>
+            </radialGradient>
           </defs>
+          <circle class="medallion-aura" cx="100" cy="100" r="98" fill="url(#swastikAuraGrad)"/>
           <g class="medallion-orbit" fill="none" stroke="url(#swastikGold)">
             <circle cx="100" cy="100" r="92" stroke-width="1.2" opacity=".8"/>
             <circle cx="100" cy="100" r="85" stroke-width=".7" stroke-dasharray="1 5" opacity=".8"/>
@@ -62,9 +62,10 @@
             <circle cx="100" cy="192" r="2.3" fill="#fff0c8" stroke="none"/>
             <circle cx="8" cy="100" r="2.3" fill="#fff0c8" stroke="none"/>
           </g>
-          <circle class="medallion-inner-ring" cx="100" cy="100" r="72" fill="#4a0b14" fill-opacity=".7" stroke="url(#swastikEdge)" stroke-width="1.6"/>
+          <circle class="medallion-inner-ring" cx="100" cy="100" r="72" fill="#4a0b14" fill-opacity=".78" stroke="url(#swastikEdge)" stroke-width="1.6"/>
           <circle cx="100" cy="100" r="64" fill="none" stroke="#f4d58c" stroke-width=".65" stroke-dasharray="2 5" opacity=".72"/>
-          <g class="swastik-symbol" filter="url(#swastikShadow)">
+          <g class="swastik-symbol">
+            <path transform="translate(1.5 3)" d="M100 100 V45 H155 V67 M100 100 H155 V155 H133 M100 100 V155 H45 V133 M100 100 H45 V45 H67" fill="none" stroke="#26040a" stroke-width="24" stroke-linecap="square" stroke-linejoin="miter" opacity=".55"/>
             <path class="swastik-depth" d="M100 100 V45 H155 V67 M100 100 H155 V155 H133 M100 100 V155 H45 V133 M100 100 H45 V45 H67" fill="none" stroke="#754713" stroke-width="23" stroke-linecap="square" stroke-linejoin="miter"/>
             <path class="swastik-face" d="M100 100 V45 H155 V67 M100 100 H155 V155 H133 M100 100 V155 H45 V133 M100 100 H45 V45 H67" fill="none" stroke="url(#swastikGold)" stroke-width="17" stroke-linecap="square" stroke-linejoin="miter"/>
             <path class="swastik-highlight" d="M100 100 V45 H155 V67 M100 100 H155 V155 H133 M100 100 V155 H45 V133 M100 100 H45 V45 H67" fill="none" stroke="#fff4ca" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" opacity=".5"/>
