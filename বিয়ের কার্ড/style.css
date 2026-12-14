@@ -963,26 +963,231 @@ img {
 
 .cartoon-portrait-frame {
   margin: 0 auto 16px;
-  width: min(100%, 248px);
-  aspect-ratio: 1 / 1;
-  padding: 8px;
-  border-radius: 18px;
-  background: var(--ivory);
+  width: min(100%, 272px);
+  aspect-ratio: 1 / 1.08;
+  padding: 6px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, var(--white), var(--ivory), var(--cream));
   border: 1.5px solid var(--gold);
-  box-shadow: 0 8px 20px rgba(91, 11, 27, 0.1);
+  box-shadow: 0 10px 26px rgba(91, 11, 27, 0.14);
   overflow: hidden;
+  position: relative;
 }
 
-.cartoon-portrait-frame img {
+.living-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  outline: none;
+  display: grid;
+  place-items: end center;
+  user-select: none;
+}
+
+.living-stage.stage-ivory {
+  background: radial-gradient(circle at 50% 42%, #FFFDF8 0%, #FFF7E6 65%, #F2DEC0 100%);
+}
+
+.living-stage.stage-royal {
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(circle at 50% 45%, #7B1328 0%, #460815 62%, #26040C 100%);
+}
+
+.stage-alpona {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 84%;
+  height: auto;
+  transform: translate(-50%, -52%);
+  color: rgba(198, 154, 69, 0.22);
+  pointer-events: none;
+  animation: stageAlponaSpin 65s linear infinite;
+}
+
+.stage-royal .stage-alpona {
+  color: rgba(243, 213, 141, 0.18);
+  width: 68%;
+}
+
+@keyframes stageAlponaSpin {
+  from { transform: translate(-50%, -52%) rotate(0deg); }
+  to { transform: translate(-50%, -52%) rotate(360deg); }
+}
+
+.stage-arch-lights {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.stage-lights-odd {
+  animation: fairyTwinkle 2.4s ease-in-out infinite alternate;
+}
+
+.stage-lights-even {
+  animation: fairyTwinkle 2.4s ease-in-out -1.2s infinite alternate;
+}
+
+@keyframes fairyTwinkle {
+  0% { opacity: 0.38; }
+  100% { opacity: 1; }
+}
+
+.stage-toran {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 84%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.stage-toran svg {
+  width: 100%;
+  height: auto;
+}
+
+.stage-toran svg:nth-child(2) .anim-garland-swing {
+  animation-delay: -1.9s;
+}
+
+.stage-character-rig {
+  position: relative;
+  z-index: 2;
+  width: 88%;
+  height: 92%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.stage-royal .stage-character-rig {
+  width: 96%;
+  height: 96%;
+}
+
+.stage-character-rig img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 12px;
-  transition: transform 0.6s ease;
+  object-position: center top;
+  border-radius: 14px;
+  -webkit-mask-image: radial-gradient(ellipse 84% 92% at 50% 50%, #000 66%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 92% at 50% 50%, #000 66%, transparent 100%);
 }
 
-.family-card:hover .cartoon-portrait-frame img {
-  transform: scale(1.03);
+.rig-groom-motion {
+  animation: charBreathSway 5.2s ease-in-out infinite;
+}
+
+.rig-bride-motion {
+  animation: charBrideSway 5.8s ease-in-out -1.4s infinite;
+}
+
+.rig-couple-motion {
+  animation: charCoupleFloat 6s ease-in-out infinite;
+}
+
+@keyframes charBreathSway {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -4px, 0) scale(1.018); }
+}
+
+@keyframes charBrideSway {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-0.6deg) scale(1); }
+  50% { transform: translate3d(0, -4px, 0) rotate(0.7deg) scale(1.018); }
+}
+
+@keyframes charCoupleFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -3px, 0) scale(1.015); }
+}
+
+.living-stage.is-reacting .stage-character-rig {
+  animation: charCelebrate 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes charCelebrate {
+  0% { transform: scale(1); }
+  35% { transform: translate3d(0, -8px, 0) scale(1.05); }
+  70% { transform: translate3d(0, 1px, 0) scale(0.99); }
+  100% { transform: scale(1); }
+}
+
+.crown-sparkle {
+  position: absolute;
+  color: #FFF4CA;
+  font-size: 15px;
+  pointer-events: none;
+  animation: sparkleTwinkle 2.6s ease-in-out infinite;
+}
+
+.sparkle-a { top: 18%; left: 26%; }
+.sparkle-b { top: 24%; right: 24%; animation-delay: -1.3s; font-size: 13px; }
+
+@keyframes sparkleTwinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.25) rotate(20deg); }
+}
+
+.stage-foreground-props {
+  position: absolute;
+  inset: auto 8px 6px 8px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.stage-prop-left,
+.stage-prop-right {
+  width: 40px;
+  height: 40px;
+}
+
+.stage-prop-right .flame-group {
+  animation-delay: -0.9s;
+}
+
+.stage-prop-accent {
+  width: 34px;
+  height: 34px;
+  opacity: 0.92;
+}
+
+.stage-tap-hint {
+  position: absolute;
+  top: 32px;
+  right: 10px;
+  z-index: 4;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(91, 11, 27, 0.82);
+  color: #FFF4CA;
+  border: 1px solid rgba(198, 154, 69, 0.65);
+  font: 600 10px var(--sans);
+  pointer-events: none;
+}
+
+[data-scene]:not(.is-in-view) .stage-alpona,
+[data-scene]:not(.is-in-view) .stage-lights-odd,
+[data-scene]:not(.is-in-view) .stage-lights-even,
+[data-scene]:not(.is-in-view) .stage-character-rig,
+[data-scene]:not(.is-in-view) .crown-sparkle {
+  animation-play-state: paused;
 }
 
 .card-ornament {

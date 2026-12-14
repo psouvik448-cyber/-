@@ -16,6 +16,7 @@
       toastEl.hidden = true;
     }, 2800);
   };
+  window.showWeddingToast = showToast;
 
   // Reveal each story section once as it enters the viewport.
   const revealItems = document.querySelectorAll('.section-reveal');
