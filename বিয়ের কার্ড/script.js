@@ -1,10 +1,11 @@
 (() => {
   'use strict';
 
-  const bengaliDigits = (value) => String(value).replace(/[0-9]/g, digit => '০১২৩৪৫৬৭৮৯'[Number(digit)]);
+  const bengaliDigits = (value) => String(value).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[Number(d)]);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHoverTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedMotion;
 
-  // Toast helper for non-blocking interactive feedback
+  // Non-blocking toast feedback
   const toastEl = document.getElementById('toastNotice');
   let toastTimer = 0;
   const showToast = (message) => {
@@ -18,7 +19,7 @@
   };
   window.showWeddingToast = showToast;
 
-  // Reveal each story section once as it enters the viewport.
+  // Reveal sections with 3D perspective & pause off-screen CSS animations
   const revealItems = document.querySelectorAll('.section-reveal');
   if ('IntersectionObserver' in window && !reducedMotion) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -28,52 +29,51 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
     revealItems.forEach(item => revealObserver.observe(item));
   } else {
     revealItems.forEach(item => item.classList.add('is-visible'));
   }
 
-  // Countdown is set to midnight at the beginning of 11 December 2026, India time.
-  const weddingDate = new Date('2026-12-11T00:00:00+05:30').getTime();
-  const countdownFields = {
-    days: document.getElementById('days'),
-    hours: document.getElementById('hours'),
-    minutes: document.getElementById('minutes'),
-    seconds: document.getElementById('seconds')
-  };
-  const updateCountdown = () => {
-    if (!countdownFields.days) return;
-    let remaining = Math.max(0, weddingDate - Date.now());
-    const days = Math.floor(remaining / 86400000);
-    remaining %= 86400000;
-    const hours = Math.floor(remaining / 3600000);
-    remaining %= 3600000;
-    const minutes = Math.floor(remaining / 60000);
-    const seconds = Math.floor((remaining % 60000) / 1000);
-    countdownFields.days.textContent = bengaliDigits(String(days).padStart(2, '0'));
-    countdownFields.hours.textContent = bengaliDigits(String(hours).padStart(2, '0'));
-    countdownFields.minutes.textContent = bengaliDigits(String(minutes).padStart(2, '0'));
-    countdownFields.seconds.textContent = bengaliDigits(String(seconds).padStart(2, '0'));
-  };
-  updateCountdown();
-  window.setInterval(updateCountdown, 1000);
+  // Live Real-Time Countdowns for both Event Cards
+  const countdownBlocks = Array.from(document.querySelectorAll('.event-countdown[data-target-date]'));
+  const updateCountdowns = () => {
+    const now = Date.now();
+    countdownBlocks.forEach(block => {
+      const target = new Date(block.dataset.targetDate).getTime();
+      let remaining = Math.max(0, target - now);
+      const days = Math.floor(remaining / 86400000);
+      remaining %= 86400000;
+      const hours = Math.floor(remaining / 3600000);
+      remaining %= 3600000;
+      const minutes = Math.floor(remaining / 60000);
+      const seconds = Math.floor((remaining % 60000) / 1000);
 
-  // Audio controls with single-instance protection, smooth fade-in, and visibility pause/resume
+      const dEl = block.querySelector('[data-cd="days"]');
+      const hEl = block.querySelector('[data-cd="hours"]');
+      const mEl = block.querySelector('[data-cd="minutes"]');
+      const sEl = block.querySelector('[data-cd="seconds"]');
+      if (dEl) dEl.textContent = bengaliDigits(String(days).padStart(2, '0'));
+      if (hEl) hEl.textContent = bengaliDigits(String(hours).padStart(2, '0'));
+      if (mEl) mEl.textContent = bengaliDigits(String(minutes).padStart(2, '0'));
+      if (sEl) sEl.textContent = bengaliDigits(String(seconds).padStart(2, '0'));
+    });
+  };
+  updateCountdowns();
+  window.setInterval(updateCountdowns, 1000);
+
+  // Split-Curtain Opener & Smooth Audio Playback
   const openingScreen = document.getElementById('openingScreen');
   const openButton = document.getElementById('openInvitation');
   const music = document.getElementById('bgMusic');
   const musicToggle = document.getElementById('musicToggle');
   let musicBroken = false;
-  let triedLocalFallback = false;
+  let fallbackAttempted = false;
   let userWantsMusic = false;
   let fadeTimer = 0;
 
   if (musicToggle && music) {
     musicToggle.hidden = false;
-    musicToggle.disabled = false;
-    musicToggle.title = 'Play or pause wedding music';
-
     music.addEventListener('canplay', () => {
       musicBroken = false;
       musicToggle.disabled = false;
@@ -81,15 +81,14 @@
     });
 
     music.addEventListener('error', () => {
-      if (!triedLocalFallback) {
-        triedLocalFallback = true;
+      if (!fallbackAttempted) {
+        fallbackAttempted = true;
         music.src = '../card/Judi%20Jodi(KoshalWorld.Com).mp3';
         music.load();
         return;
       }
       musicBroken = true;
       musicToggle.disabled = true;
-      musicToggle.title = 'Wedding music could not be loaded';
       musicToggle.classList.add('music-unavailable');
     });
   }
@@ -108,13 +107,13 @@
         return;
       }
       try {
-        const nextVol = Math.min(1, music.volume + 0.08);
+        const nextVol = Math.min(0.85, music.volume + 0.08);
         music.volume = nextVol;
-        if (nextVol >= 1) window.clearInterval(fadeTimer);
+        if (nextVol >= 0.85) window.clearInterval(fadeTimer);
       } catch (_) {
         window.clearInterval(fadeTimer);
       }
-    }, 110);
+    }, 100);
   };
 
   const updateMusicButton = (playing) => {
@@ -152,10 +151,10 @@
     openButton.addEventListener('click', () => {
       document.body.classList.remove('is-curtain-locked');
       openingScreen.classList.add('is-opening');
-      window.setTimeout(() => openingScreen.setAttribute('hidden', ''), 1320);
+      window.setTimeout(() => openingScreen.setAttribute('hidden', ''), 1250);
       playMusic();
       if (typeof window.triggerFlowerShower === 'function') {
-        window.triggerFlowerShower(window.innerWidth / 2, window.innerHeight * 0.45, 36);
+        window.triggerFlowerShower(window.innerWidth / 2, window.innerHeight * 0.45, 24);
       }
     });
   }
@@ -163,26 +162,21 @@
   if (musicToggle) {
     musicToggle.addEventListener('click', () => {
       if (musicBroken || !music) return;
-      if (music.paused) {
-        playMusic();
-      } else {
-        pauseMusic(false);
-      }
+      if (music.paused) playMusic();
+      else pauseMusic(false);
     });
   }
 
   document.addEventListener('visibilitychange', () => {
     if (!music) return;
     if (document.hidden) {
-      if (!music.paused) {
-        pauseMusic(true);
-      }
+      if (!music.paused) pauseMusic(true);
     } else if (userWantsMusic && music.paused && !musicBroken) {
       playMusic();
     }
   });
 
-  // Scene navigation & active scene indicator
+  // 6-Page Scene Navigation & Off-Screen Animation Pausing
   const scenes = Array.from(document.querySelectorAll('[data-scene]'));
   const prevBtn = document.getElementById('prevSceneBtn');
   const nextBtn = document.getElementById('nextSceneBtn');
@@ -200,12 +194,12 @@
   };
 
   if (scenes.length > 0 && 'IntersectionObserver' in window) {
-    const sceneViewObserver = new IntersectionObserver((entries) => {
+    const pauseObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        entry.target.classList.toggle('is-in-view', entry.isIntersecting);
+        entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
       });
-    }, { rootMargin: '120px 0px 120px 0px' });
-    scenes.forEach(sec => sceneViewObserver.observe(sec));
+    }, { rootMargin: '140px 0px 140px 0px' });
+    scenes.forEach(sec => pauseObserver.observe(sec));
 
     const sceneObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -215,15 +209,13 @@
           if (entry.target.id === 'hosts' && !finaleAutoShowered) {
             finaleAutoShowered = true;
             if (typeof window.triggerFlowerShower === 'function') {
-              window.triggerFlowerShower(window.innerWidth / 2, window.innerHeight * 0.35, 34);
+              window.triggerFlowerShower(window.innerWidth / 2, window.innerHeight * 0.35, 20);
             }
           }
         }
       });
-    }, { threshold: 0.35 });
+    }, { threshold: 0.3 });
     scenes.forEach(sec => sceneObserver.observe(sec));
-  } else {
-    scenes.forEach(sec => sec.classList.add('is-in-view'));
   }
   setSceneIndicator(0);
 
@@ -238,22 +230,40 @@
   if (prevBtn) prevBtn.addEventListener('click', () => goToScene(activeSceneIndex - 1));
   if (nextBtn) nextBtn.addEventListener('click', () => goToScene(activeSceneIndex + 1));
 
-  // Interactive flower shower in the Grand Finale
+  // Subtle 3D Mouse-Tilt Parallax on Desktop Cards
+  if (canHoverTilt) {
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      let raf = 0;
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        window.cancelAnimationFrame(raf);
+        raf = window.requestAnimationFrame(() => {
+          card.style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)`;
+        });
+      });
+      card.addEventListener('mouseleave', () => {
+        window.cancelAnimationFrame(raf);
+        card.style.transform = '';
+      });
+    });
+  }
+
+  // Interactive Flower Shower in Finale
   const showerBtn = document.getElementById('flowerShowerBtn');
   if (showerBtn) {
     showerBtn.addEventListener('click', (event) => {
       const rect = event.currentTarget.getBoundingClientRect();
-      const ox = rect.left + rect.width / 2;
-      const oy = rect.top;
       if (typeof window.triggerFlowerShower === 'function') {
-        window.triggerFlowerShower(ox, oy, 52);
+        window.triggerFlowerShower(rect.left + rect.width / 2, rect.top, 28);
       }
       showToast('শুভ বিবাহে পুষ্পবৃষ্টি বর্ষিত হলো 🌸');
     });
   }
 
-  // Build Google Calendar links from the approved event dates and venue details.
-  document.querySelectorAll('[data-calendar-date]').forEach(link => {
+  // Google Calendar links (ONLY inside the 2 main event cards)
+  document.querySelectorAll('.calendar-button[data-calendar-date]').forEach(link => {
     const params = new URLSearchParams({
       action: 'TEMPLATE',
       text: link.dataset.calendarTitle || '',
