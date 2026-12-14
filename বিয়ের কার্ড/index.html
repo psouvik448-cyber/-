@@ -3,70 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#5c0a14">
+  <meta name="theme-color" content="#5B0B1B">
   <meta name="description" content="শঙ্কু মণ্ডল ও শর্মিষ্ঠা ঘোষের বিবাহের নিমন্ত্রণপত্র।">
   <title>শুভ বিবাহ | শঙ্কু ও শর্মিষ্ঠা</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <div class="ambient" aria-hidden="true">
-    <span class="spark spark-one"></span><span class="spark spark-two"></span><span class="spark spark-three"></span>
+    <span class="spark spark-one"></span>
+    <span class="spark spark-two"></span>
+    <span class="spark spark-three"></span>
+    <span class="spark spark-four"></span>
   </div>
+
+  <!-- Cartoon flower petals & golden sparkles canvas -->
+  <canvas class="petal-canvas" id="petalCanvas" aria-hidden="true"></canvas>
 
   <!-- Opening curtain: music begins only after the visitor taps the invitation button. -->
   <div class="opening-screen" id="openingScreen" role="dialog" aria-modal="true" aria-labelledby="openingTitle">
-    <div class="curtain curtain-left"></div><div class="curtain curtain-right"></div>
+    <div class="curtain curtain-left"><span class="curtain-zari" aria-hidden="true"></span></div>
+    <div class="curtain curtain-right"><span class="curtain-zari" aria-hidden="true"></span></div>
+    <div class="opening-alpona-bg" aria-hidden="true">
+      <svg class="alpona-svg alpona-spin" viewBox="0 0 220 220"><use href="#motif-alpona"/></svg>
+    </div>
     <div class="opening-content">
-      <svg class="opening-swastik-medallion" viewBox="0 0 200 200" role="img" aria-label="মঙ্গলময় স্বস্তিক চিহ্ন">
-        <defs>
-          <linearGradient id="swastikGold" x1="18%" y1="8%" x2="88%" y2="96%">
-            <stop offset="0" stop-color="#fff8dc"/>
-            <stop offset=".22" stop-color="#f8df9d"/>
-            <stop offset=".48" stop-color="#d6a83e"/>
-            <stop offset=".72" stop-color="#a86e20"/>
-            <stop offset="1" stop-color="#ffe8a8"/>
-          </linearGradient>
-          <linearGradient id="swastikEdge" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#fff2bd"/>
-            <stop offset=".5" stop-color="#8b571b"/>
-            <stop offset="1" stop-color="#f8d77f"/>
-          </linearGradient>
-          <filter id="swastikGlow" x="-70%" y="-70%" width="240%" height="240%">
-            <feGaussianBlur stdDeviation="4" result="softGlow"/>
-            <feMerge><feMergeNode in="softGlow"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-          <filter id="swastikShadow" x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="shadow"/>
-            <feOffset dy="3" dx="1"/>
-            <feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer>
-            <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-        </defs>
-        <g class="medallion-orbit" fill="none" stroke="url(#swastikGold)">
-          <circle cx="100" cy="100" r="92" stroke-width="1.2" opacity=".8"/>
-          <circle cx="100" cy="100" r="85" stroke-width=".7" stroke-dasharray="1 5" opacity=".8"/>
-          <path d="M100 3l4 9-4 9-4-9z M197 100l-9 4-9-4 9-4z M100 197l-4-9 4-9 4 9z M3 100l9-4 9 4-9 4z" fill="url(#swastikGold)" stroke="none"/>
-          <circle cx="100" cy="8" r="2.3" fill="#fff0c8" stroke="none"/>
-          <circle cx="192" cy="100" r="2.3" fill="#fff0c8" stroke="none"/>
-          <circle cx="100" cy="192" r="2.3" fill="#fff0c8" stroke="none"/>
-          <circle cx="8" cy="100" r="2.3" fill="#fff0c8" stroke="none"/>
-        </g>
-        <circle class="medallion-inner-ring" cx="100" cy="100" r="72" fill="#4a0b14" fill-opacity=".62" stroke="url(#swastikEdge)" stroke-width="1.6"/>
-        <circle cx="100" cy="100" r="64" fill="none" stroke="#f4d58c" stroke-width=".65" stroke-dasharray="2 5" opacity=".72"/>
-        <g class="swastik-symbol" filter="url(#swastikShadow)">
-          <!-- Four equal arms; every terminal turns right at a true 90-degree angle. -->
-          <path class="swastik-depth" d="M100 100 V45 H155 V67 M100 100 H155 V155 H133 M100 100 V155 H45 V133 M100 100 H45 V45 H67" fill="none" stroke="#754713" stroke-width="23" stroke-linecap="square" stroke-linejoin="miter"/>
-          <path class="swastik-face" d="M100 100 V45 H155 V67 M100 100 H155 V155 H133 M100 100 V155 H45 V133 M100 100 H45 V45 H67" fill="none" stroke="url(#swastikGold)" stroke-width="17" stroke-linecap="square" stroke-linejoin="miter"/>
-          <path class="swastik-highlight" d="M100 100 V45 H155 V67 M100 100 H155 V155 H133 M100 100 V155 H45 V133 M100 100 H45 V45 H67" fill="none" stroke="#fff4ca" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" opacity=".5"/>
-        </g>
-        <g class="swastik-dots" fill="url(#swastikGold)" stroke="#8b571b" stroke-width="1">
-          <circle cx="72" cy="72" r="3.4"/><circle cx="128" cy="72" r="3.4"/>
-          <circle cx="128" cy="128" r="3.4"/><circle cx="72" cy="128" r="3.4"/>
-        </g>
-      </svg>
+      <div class="opening-crest">
+        <svg class="opening-pradip left" viewBox="0 0 90 90" aria-hidden="true"><use href="#motif-pradip"/></svg>
+        <svg class="opening-swastik-medallion" viewBox="0 0 200 200" role="img" aria-label="মঙ্গলময় স্বস্তিক চিহ্ন">
+          <defs>
+            <linearGradient id="swastikGold" x1="18%" y1="8%" x2="88%" y2="96%">
+              <stop offset="0" stop-color="#fff8dc"/>
+              <stop offset=".22" stop-color="#f8df9d"/>
+              <stop offset=".48" stop-color="#d6a83e"/>
+              <stop offset=".72" stop-color="#a86e20"/>
+              <stop offset="1" stop-color="#ffe8a8"/>
+            </linearGradient>
+            <linearGradient id="swastikEdge" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff2bd"/>
+              <stop offset=".5" stop-color="#8b571b"/>
+              <stop offset="1" stop-color="#f8d77f"/>
+            </linearGradient>
+            <filter id="swastikShadow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="shadow"/>
+              <feOffset dy="3" dx="1"/>
+              <feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer>
+              <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <g class="medallion-orbit" fill="none" stroke="url(#swastikGold)">
+            <circle cx="100" cy="100" r="92" stroke-width="1.2" opacity=".8"/>
+            <circle cx="100" cy="100" r="85" stroke-width=".7" stroke-dasharray="1 5" opacity=".8"/>
+            <path d="M100 3l4 9-4 9-4-9z M197 100l-9 4-9-4 9-4z M100 197l-4-9 4-9 4 9z M3 100l9-4 9 4-9 4z" fill="url(#swastikGold)" stroke="none"/>
+            <circle cx="100" cy="8" r="2.3" fill="#fff0c8" stroke="none"/>
+            <circle cx="192" cy="100" r="2.3" fill="#fff0c8" stroke="none"/>
+            <circle cx="100" cy="192" r="2.3" fill="#fff0c8" stroke="none"/>
+            <circle cx="8" cy="100" r="2.3" fill="#fff0c8" stroke="none"/>
+          </g>
+          <circle class="medallion-inner-ring" cx="100" cy="100" r="72" fill="#4a0b14" fill-opacity=".7" stroke="url(#swastikEdge)" stroke-width="1.6"/>
+          <circle cx="100" cy="100" r="64" fill="none" stroke="#f4d58c" stroke-width=".65" stroke-dasharray="2 5" opacity=".72"/>
+          <g class="swastik-symbol" filter="url(#swastikShadow)">
+            <path class="swastik-depth" d="M100 100 V45 H155 V67 M100 100 H155 V155 H133 M100 100 V155 H45 V133 M100 100 H45 V45 H67" fill="none" stroke="#754713" stroke-width="23" stroke-linecap="square" stroke-linejoin="miter"/>
+            <path class="swastik-face" d="M100 100 V45 H155 V67 M100 100 H155 V155 H133 M100 100 V155 H45 V133 M100 100 H45 V45 H67" fill="none" stroke="url(#swastikGold)" stroke-width="17" stroke-linecap="square" stroke-linejoin="miter"/>
+            <path class="swastik-highlight" d="M100 100 V45 H155 V67 M100 100 H155 V155 H133 M100 100 V155 H45 V133 M100 100 H45 V45 H67" fill="none" stroke="#fff4ca" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" opacity=".5"/>
+          </g>
+          <g class="swastik-dots" fill="url(#swastikGold)" stroke="#8b571b" stroke-width="1">
+            <circle cx="72" cy="72" r="3.4"/><circle cx="128" cy="72" r="3.4"/>
+            <circle cx="128" cy="128" r="3.4"/><circle cx="72" cy="128" r="3.4"/>
+          </g>
+        </svg>
+        <svg class="opening-pradip right" viewBox="0 0 90 90" aria-hidden="true"><use href="#motif-pradip"/></svg>
+      </div>
       <p class="invocation">শ্রী শ্রী প্রজাপতয়ে নমঃ</p>
       <span class="opening-rule"><i></i> ✦ <i></i></span>
       <h1 id="openingTitle">শঙ্কু ও শর্মিষ্ঠা</h1>
@@ -79,17 +88,21 @@
   </div>
 
   <main class="invitation-shell" id="invitationShell">
-    <header class="hero section-reveal" id="top">
+    <!-- SCENE 1: GRAND ROYAL OPENING -->
+    <header class="hero section-reveal" id="top" data-scene="1" data-scene-label="শুভ সূচনা">
       <div class="hero-frame" aria-hidden="true"></div>
-      <svg class="hero-mandala" viewBox="0 0 300 300" aria-hidden="true">
-        <g fill="none" stroke="currentColor" stroke-width="1">
-          <circle cx="150" cy="150" r="140"/><circle cx="150" cy="150" r="122"/><circle cx="150" cy="150" r="96"/>
-          <g id="mandala-petals"><path d="M150 13 C177 52 177 84 150 108 C123 84 123 52 150 13Z"/></g>
-          <use href="#mandala-petals" transform="rotate(30 150 150)"/><use href="#mandala-petals" transform="rotate(60 150 150)"/><use href="#mandala-petals" transform="rotate(90 150 150)"/><use href="#mandala-petals" transform="rotate(120 150 150)"/><use href="#mandala-petals" transform="rotate(150 150 150)"/><use href="#mandala-petals" transform="rotate(180 150 150)"/><use href="#mandala-petals" transform="rotate(210 150 150)"/><use href="#mandala-petals" transform="rotate(240 150 150)"/><use href="#mandala-petals" transform="rotate(270 150 150)"/><use href="#mandala-petals" transform="rotate(300 150 150)"/><use href="#mandala-petals" transform="rotate(330 150 150)"/>
-          <path d="M150 48L163 137L252 150L163 163L150 252L137 163L48 150L137 137Z"/>
-        </g>
+      <div class="hero-arch-backdrop" aria-hidden="true">
+        <img src="./assets/illustrations/royal-mandap-arch.webp" alt="" width="960" height="720" loading="eager" decoding="async">
+      </div>
+      <svg class="hero-mandala" viewBox="0 0 220 220" aria-hidden="true">
+        <use href="#motif-alpona"/>
       </svg>
       <div class="hero-content">
+        <div class="hero-motif-row" aria-hidden="true">
+          <svg class="motif-icon-sm" viewBox="0 0 90 90"><use href="#motif-pradip"/></svg>
+          <svg class="motif-icon-wide" viewBox="0 0 110 70"><use href="#motif-shehnai"/></svg>
+          <svg class="motif-icon-sm" viewBox="0 0 90 90"><use href="#motif-pradip"/></svg>
+        </div>
         <p class="eyebrow">A BENGALI WEDDING INVITATION</p>
         <p class="invocation">শ্রী শ্রী প্রজাপতয়ে নমঃ</p>
         <div class="shloka"><span>❧</span><p>যদিদং হৃদয়ং মম<br>তদিদং হৃদয়ং তব</p><span>❧</span></div>
@@ -110,14 +123,31 @@
         </div>
         <a class="scroll-cue" href="#পরিচিতি"><span class="scroll-icon"></span> নিচে স্ক্রল করুন</a>
       </div>
-      <div class="hero-bottom-mark" aria-hidden="true">✦ ❧ ✦</div>
+      <div class="hero-ceremonial-floor" aria-hidden="true">
+        <svg class="floor-kalash" viewBox="0 0 100 110"><use href="#motif-kalash"/></svg>
+        <div class="hero-bottom-mark">✦ ❧ ✦</div>
+        <svg class="floor-kalash" viewBox="0 0 100 110"><use href="#motif-kalash"/></svg>
+      </div>
     </header>
 
-    <section class="intro-section section-reveal" id="পরিচিতি">
-      <div class="section-heading"><span class="section-index">01</span><p class="eyebrow">THE FAMILIES</p><h2>পরিচিতি</h2><span class="heading-flourish">✦ ❧ ✦</span></div>
+    <!-- SCENE 2 & 3: GROOM & BRIDE INTRODUCTIONS -->
+    <section class="intro-section section-reveal" id="পরিচিতি" data-scene="2" data-scene-label="বর ও কনে">
+      <div class="section-heading">
+        <span class="section-index">01</span>
+        <p class="eyebrow">THE FAMILIES</p>
+        <h2>পরিচিতি</h2>
+        <span class="heading-flourish">✦ ❧ ✦</span>
+      </div>
       <div class="family-grid">
         <article class="family-card groom-card">
-          <div class="card-ornament" aria-hidden="true">❧</div>
+          <div class="card-floral-crest" aria-hidden="true">
+            <svg class="crest-flower" viewBox="0 0 64 64"><use href="#motif-marigold"/></svg>
+            <svg class="crest-flower lg" viewBox="0 0 64 64"><use href="#motif-rose"/></svg>
+            <svg class="crest-flower" viewBox="0 0 64 64"><use href="#motif-marigold"/></svg>
+          </div>
+          <figure class="cartoon-portrait-frame">
+            <img src="./assets/illustrations/groom-cartoon.webp" alt="বরের সাজে শঙ্কু মণ্ডল" width="640" height="640" loading="lazy" decoding="async">
+          </figure>
           <p class="card-label">THE GROOM</p>
           <h3>বরের সাজে</h3>
           <div class="name-divider"><span>✧</span></div>
@@ -130,9 +160,21 @@
           </div>
           <div class="card-ornament bottom" aria-hidden="true">❧</div>
         </article>
-        <div class="family-ampersand" aria-hidden="true">♥</div>
+
+        <div class="family-ampersand" aria-hidden="true">
+          <svg class="couple-bridge-lotus" viewBox="0 0 80 64"><use href="#motif-lotus"/></svg>
+          <span>♥</span>
+        </div>
+
         <article class="family-card bride-card">
-          <div class="card-ornament" aria-hidden="true">❧</div>
+          <div class="card-floral-crest" aria-hidden="true">
+            <svg class="crest-flower" viewBox="0 0 48 48"><use href="#motif-jasmine"/></svg>
+            <svg class="crest-flower lg" viewBox="0 0 80 64"><use href="#motif-lotus"/></svg>
+            <svg class="crest-flower" viewBox="0 0 48 48"><use href="#motif-jasmine"/></svg>
+          </div>
+          <figure class="cartoon-portrait-frame">
+            <img src="./assets/illustrations/bride-cartoon.webp" alt="কনের সাজে শর্মিষ্ঠা ঘোষ" width="640" height="640" loading="lazy" decoding="async">
+          </figure>
           <p class="card-label">THE BRIDE</p>
           <h3>কনের সাজে</h3>
           <div class="name-divider"><span>✧</span></div>
@@ -149,11 +191,23 @@
       </div>
     </section>
 
-    <section class="letter-section section-reveal" id="আমন্ত্রণ">
-      <div class="section-heading"><span class="section-index">02</span><p class="eyebrow">A LETTER FROM THE FAMILY</p><h2>মূল আমন্ত্রণ পত্র</h2><span class="heading-flourish">✦ ❧ ✦</span></div>
+    <!-- SCENE 3: ROYAL INVITATION LETTER -->
+    <section class="letter-section section-reveal" id="আমন্ত্রণ" data-scene="3" data-scene-label="আমন্ত্রণ পত্র">
+      <div class="section-heading">
+        <span class="section-index">02</span>
+        <p class="eyebrow">A LETTER FROM THE FAMILY</p>
+        <h2>মূল আমন্ত্রণ পত্র</h2>
+        <span class="heading-flourish">✦ ❧ ✦</span>
+      </div>
       <article class="letter-paper">
-        <svg class="letter-corner top-left" viewBox="0 0 100 100" aria-hidden="true"><path d="M4 96V25Q4 4 25 4H96M8 68Q34 68 34 42Q34 20 58 20M8 82Q47 82 47 43Q47 29 65 29" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>
-        <svg class="letter-corner top-right" viewBox="0 0 100 100" aria-hidden="true"><path d="M4 96V25Q4 4 25 4H96M8 68Q34 68 34 42Q34 20 58 20M8 82Q47 82 47 43Q47 29 65 29" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>
+        <svg class="letter-alpona-watermark" viewBox="0 0 220 220" aria-hidden="true"><use href="#motif-alpona"/></svg>
+        <svg class="letter-corner top-left" viewBox="0 0 140 140" aria-hidden="true"><use href="#motif-corner-vine"/></svg>
+        <svg class="letter-corner top-right" viewBox="0 0 140 140" aria-hidden="true"><use href="#motif-corner-vine"/></svg>
+        <div class="letter-header-motifs" aria-hidden="true">
+          <svg viewBox="0 0 90 64"><use href="#motif-shankha"/></svg>
+          <svg viewBox="0 0 110 70"><use href="#motif-shehnai"/></svg>
+          <svg viewBox="0 0 90 64"><use href="#motif-shankha"/></svg>
+        </div>
         <div class="letter-emblem">শ্রী শ্রী প্রজাপতয়ে নমঃ</div>
         <div class="letter-divider">❧ <span>✧</span> ❧</div>
         <p class="salutation">মহাশয় / মহাশয়া,</p>
@@ -163,19 +217,35 @@
           <p>পত্রদ্বারা নিমন্ত্রণের ত্রুটি মার্জনীয়।</p>
         </div>
         <div class="letter-address">বামনদাসবাটী, কান্দী, মুর্শিদাবাদ</div>
-        <svg class="letter-corner bottom-left" viewBox="0 0 100 100" aria-hidden="true"><path d="M4 96V25Q4 4 25 4H96M8 68Q34 68 34 42Q34 20 58 20M8 82Q47 82 47 43Q47 29 65 29" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>
-        <svg class="letter-corner bottom-right" viewBox="0 0 100 100" aria-hidden="true"><path d="M4 96V25Q4 4 25 4H96M8 68Q34 68 34 42Q34 20 58 20M8 82Q47 82 47 43Q47 29 65 29" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>
+        <svg class="letter-corner bottom-left" viewBox="0 0 140 140" aria-hidden="true"><use href="#motif-corner-vine"/></svg>
+        <svg class="letter-corner bottom-right" viewBox="0 0 140 140" aria-hidden="true"><use href="#motif-corner-vine"/></svg>
       </article>
     </section>
 
-    <section class="events-section section-reveal" id="অনুষ্ঠান">
-      <div class="section-heading"><span class="section-index">03</span><p class="eyebrow">SAVE THE DATES</p><h2>অনুষ্ঠান সূচী</h2><span class="heading-flourish">✦ ❧ ✦</span></div>
+    <!-- SCENE 4: WEDDING AND RECEPTION -->
+    <section class="events-section section-reveal" id="অনুষ্ঠান" data-scene="4" data-scene-label="অনুষ্ঠান সূচী">
+      <div class="section-heading">
+        <span class="section-index">03</span>
+        <p class="eyebrow">SAVE THE DATES</p>
+        <h2>অনুষ্ঠান সূচী</h2>
+        <span class="heading-flourish">✦ ❧ ✦</span>
+      </div>
+      <div class="events-garland-banner" aria-hidden="true">
+        <svg viewBox="0 0 120 76"><use href="#motif-garland-drop"/></svg>
+        <svg viewBox="0 0 120 76"><use href="#motif-garland-drop"/></svg>
+        <svg viewBox="0 0 120 76"><use href="#motif-garland-drop"/></svg>
+      </div>
       <div class="timeline">
         <article class="event-card">
           <div class="timeline-node"><span>১</span></div>
           <div class="event-card-inner">
-            <p class="event-overline">THE WEDDING CEREMONY</p>
-            <h3 class="sr-only">গাত্রহরিদ্রা ও শুভবিবাহ</h3>
+            <div class="event-card-head">
+              <div>
+                <p class="event-overline">THE WEDDING CEREMONY</p>
+                <h3 class="sr-only">গাত্রহরিদ্রা ও শুভবিবাহ</h3>
+              </div>
+              <svg class="event-motif-badge" viewBox="0 0 100 110" aria-hidden="true"><use href="#motif-kalash"/></svg>
+            </div>
             <p class="event-date-copy">গাত্রহরিদ্রা ও শুভবিবাহ ২৪ শে অগ্রহায়ণ ১৪৩৩সাল (ইং- ১১/১২/২০২৬) শুক্রবার।</p>
             <div class="event-venue"><span class="venue-icon">⌖</span><p>বিবাহ বাসর :- ৮ নং যুগপুর ঘোষপাড়া, নদীয়া।</p></div>
             <div class="event-actions">
@@ -188,8 +258,13 @@
         <article class="event-card">
           <div class="timeline-node"><span>২</span></div>
           <div class="event-card-inner">
-            <p class="event-overline">THE RECEPTION</p>
-            <h3 class="sr-only">প্রীতিভোজ</h3>
+            <div class="event-card-head">
+              <div>
+                <p class="event-overline">THE RECEPTION</p>
+                <h3 class="sr-only">প্রীতিভোজ</h3>
+              </div>
+              <svg class="event-motif-badge" viewBox="0 0 90 90" aria-hidden="true"><use href="#motif-pradip"/></svg>
+            </div>
             <p class="event-date-copy">প্রীতিভোজের তারিখ ২৬ শে অগ্রহায়ণ ১৪৩৩সাল (ইং- ১৩/১২/২০২৬) রবিবার সন্ধ্যায়।</p>
             <div class="event-venue"><span class="venue-icon">⌖</span><p>প্রীতিভোজের স্থান বামনদাসবাটী (নিজবাসভবন), কান্দী, মুর্শিদাবাদ</p></div>
             <div class="event-actions">
@@ -202,15 +277,31 @@
       </div>
     </section>
 
-    <footer class="hosts-section section-reveal" id="hosts">
-      <div class="footer-mandala" aria-hidden="true">✺</div>
+    <!-- SCENE 5: GRAND FINALE -->
+    <footer class="hosts-section section-reveal" id="hosts" data-scene="5" data-scene-label="শুভ কামনায়">
+      <svg class="footer-mandala" viewBox="0 0 220 220" aria-hidden="true"><use href="#motif-alpona"/></svg>
+      <div class="finale-illustration-wrap">
+        <figure class="finale-cartoon-frame">
+          <img src="./assets/illustrations/wedding-couple-finale.webp" alt="মালাবদল ও শুভ পরিণয়" width="920" height="690" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div class="finale-pradip-row" aria-hidden="true">
+        <svg viewBox="0 0 90 90"><use href="#motif-pradip"/></svg>
+        <svg viewBox="0 0 90 64"><use href="#motif-shankha"/></svg>
+        <svg viewBox="0 0 90 90"><use href="#motif-pradip"/></svg>
+      </div>
       <p class="eyebrow">WITH BEST WISHES</p>
       <div class="hosts-title">বিনীত ও বিনীতা</div>
       <div class="hosts-names"><p>শ্রী কর্ণ মণ্ডল</p><p>শ্রীমতী সঞ্চিতা মণ্ডল</p></div>
       <div class="footer-divider">❧ <span>✧</span> ❧</div>
       <p class="footer-address">বামনদাসবাটী, কান্দী, মুর্শিদাবাদ</p>
       <p class="footer-signoff">WITH WARM WISHES</p>
-      <a class="back-to-top" href="#top">↑ Back to top</a>
+
+      <div class="finale-actions">
+        <button class="shower-button" id="flowerShowerBtn" type="button">🌸 পুষ্পবৃষ্টি বর্ষণ করুন</button>
+        <a class="back-to-top" href="#top">↑ Back to top</a>
+      </div>
+
       <div class="creator-credit">
         <span>Designed &amp; Developed By</span>
         <strong>Souvik Pal</strong>
@@ -219,12 +310,23 @@
     </footer>
   </main>
 
+  <!-- Compact Scene Navigation & Indicator -->
+  <nav class="scene-nav" id="sceneNav" aria-label="আমন্ত্রণ সূচী নেভিগেশন">
+    <button class="scene-nav-btn" id="prevSceneBtn" type="button" aria-label="পূর্ববর্তী দৃশ্য">‹</button>
+    <span class="scene-indicator" id="sceneIndicator">১ / ৫</span>
+    <button class="scene-nav-btn" id="nextSceneBtn" type="button" aria-label="পরবর্তী দৃশ্য">›</button>
+  </nav>
+
+  <!-- Subtle toast feedback -->
+  <div class="toast-notice" id="toastNotice" role="status" aria-live="polite" hidden></div>
+
   <!-- Wedding music: Jodi Jodi -->
   <audio id="bgMusic" loop preload="auto" src="https://raw.githubusercontent.com/psouvik448-cyber/-/main/card/Judi%20Jodi(KoshalWorld.Com).mp3?v=20261203"></audio>
   <button class="music-toggle" id="musicToggle" type="button" aria-label="Toggle Shehnai music" aria-pressed="false" hidden>
     <span class="music-note">♫</span><span class="music-status">MUSIC</span>
   </button>
 
+  <script src="./decorations.js" defer></script>
   <script src="./script.js" defer></script>
 </body>
 </html>
