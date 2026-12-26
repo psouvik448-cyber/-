@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body class="is-curtain-locked">
-  <!-- Ultra-Fine Hairline Engraved Filigree Definitions (0.5px - 0.75px strokes only) -->
+  <!-- Ultra-Fine Hairline Engraved Filigree Definitions (0.5px - 0.7px strokes only) -->
   <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite-defs" aria-hidden="true">
     <defs>
       <linearGradient id="foilStroke" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -43,7 +43,6 @@
         <stop offset="100%" stop-color="#9A7428"/>
       </linearGradient>
 
-      <!-- Hairline Engraved Corner Filigree -->
       <symbol id="filigree-corner" viewBox="0 0 100 100">
         <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
           <path d="M6 92 L6 12 Q6 6 12 6 L92 6" stroke-width="0.7"/>
@@ -55,7 +54,6 @@
         </g>
       </symbol>
 
-      <!-- Hairline Horizontal Stationery Divider -->
       <symbol id="filigree-divider" viewBox="0 0 280 24">
         <g fill="none" stroke="url(#foilStroke)" stroke-linecap="round">
           <line x1="8" y1="12" x2="112" y2="12" stroke-width="0.6" opacity="0.82"/>
@@ -68,7 +66,6 @@
         </g>
       </symbol>
 
-      <!-- Subtle Architectural Hairline Mandala Watermark -->
       <symbol id="filigree-mandala" viewBox="0 0 320 320">
         <g fill="none" stroke="currentColor" stroke-width="0.5">
           <circle cx="160" cy="160" r="152" stroke-dasharray="2 5" opacity="0.6"/>
@@ -88,12 +85,6 @@
             <path d="M160 304 L172 232 L160 160 L148 232 Z"/>
             <path d="M16 160 L88 148 L160 160 L88 172 Z"/>
             <path d="M304 160 L232 148 L160 160 L232 172 Z"/>
-          </g>
-          <g transform="rotate(22.5 160 160)" opacity="0.45">
-            <circle cx="160" cy="24" r="2.2"/>
-            <circle cx="160" cy="296" r="2.2"/>
-            <circle cx="24" cy="160" r="2.2"/>
-            <circle cx="296" cy="160" r="2.2"/>
           </g>
         </g>
       </symbol>
@@ -123,7 +114,7 @@
   </div>
 
   <!-- =========================================================
-       SECTION 1: PHYSICAL VELVET CURTAIN & 3D WAX SEAL OPENER
+       SECTION 1: PHOTOREALISTIC VELVET MANDAP CURTAIN & WAX SEAL
        ========================================================= -->
   <div class="opening-screen" id="openingScreen" role="dialog" aria-modal="true" aria-labelledby="openingTitle">
     <div class="curtain curtain-left">
@@ -142,8 +133,18 @@
     </div>
 
     <div class="opening-card-face">
+      <div class="mangalghat-medallion">
+        <img
+          src="./assets/mangalghat-studio.jpg"
+          alt="মঙ্গলঘট ও প্রদীপ"
+          width="640"
+          height="640"
+          fetchpriority="high"
+          decoding="async">
+      </div>
+
       <p class="opening-invocation foil-text">শ্রী শ্রী প্রজাপতয়ে নমঃ</p>
-      <svg class="hairline-divider" aria-hidden="true"><use href="#filigree-divider"/></svg>
+      <svg class="hairline-divider compact" aria-hidden="true"><use href="#filigree-divider"/></svg>
       <p class="opening-overline">SUBHO BIBAHO</p>
       <h1 class="opening-title foil-text" id="openingTitle">মাধব ও পলি</h1>
       <p class="opening-date-line">১১ ই মাঘ ১৪৩৩ সাল &nbsp;·&nbsp; ২৬/০১/২০২৭</p>
@@ -155,7 +156,7 @@
         <span class="wax-seal-body">
           <span class="wax-seal-rim" aria-hidden="true"></span>
           <span class="wax-seal-monogram" aria-hidden="true">M &amp; P</span>
-          <span class="wax-seal-label">আমন্ত্রণপত্র খুলুন</span>
+          <span class="wax-seal-label">আমন্ত্রণপত্র<br>খুলুন</span>
         </span>
       </button>
 
@@ -168,20 +169,28 @@
        ========================================================= -->
   <main class="page-shell" id="mainContent">
 
-    <!-- SECTION 2: HERO CARD, ANTIQUE BRASS PHOTO FRAME & COUNTDOWN -->
+    <!-- SECTION 2: HERO ROYAL MANDAP, BRASS ARCH FRAME & COUNTDOWN -->
     <header class="royal-section hero-section" id="hero">
-      <div class="stationery-card velvet-card hero-card">
+      <div class="stationery-card hero-mandap-card hero-card">
         <svg class="corner-filigree tl" aria-hidden="true"><use href="#filigree-corner"/></svg>
         <svg class="corner-filigree tr" aria-hidden="true"><use href="#filigree-corner"/></svg>
         <svg class="corner-filigree bl" aria-hidden="true"><use href="#filigree-corner"/></svg>
         <svg class="corner-filigree br" aria-hidden="true"><use href="#filigree-corner"/></svg>
 
-        <svg class="hero-watermark spin-slower" aria-hidden="true"><use href="#filigree-mandala"/></svg>
+        <div class="hero-crest-badge hero-stagger" style="--stagger: 1">
+          <img
+            src="./assets/mangalghat-studio.jpg"
+            alt=""
+            width="640"
+            height="640"
+            loading="eager"
+            decoding="async">
+        </div>
 
         <p class="sacred-invocation foil-text hero-stagger" style="--stagger: 1">শ্রী শ্রী প্রজাপতয়ে নমঃ</p>
         <p class="english-eyebrow hero-stagger" style="--stagger: 2">ROYAL BENGALI WEDDING INVITATION</p>
 
-        <!-- Realistic Antique Brass & Gold Photo Frame with Subtle Mat & Vignette -->
+        <!-- Realistic Antique Brass & Gold Arched Photo Frame -->
         <div class="couple-frame-stage hero-stagger" style="--stagger: 3">
           <div class="hero-arch-mandala" id="heroParallaxArch" aria-hidden="true">
             <svg class="spin-slower"><use href="#filigree-mandala"/></svg>
