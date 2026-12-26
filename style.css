@@ -162,6 +162,20 @@ button, a {
   transition: opacity 0.45s ease;
 }
 
+.opening-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(circle at 50% 54%, rgba(22, 1, 2, 0.54) 0%, rgba(18, 1, 2, 0.24) 58%, rgba(10, 0, 0, 0.5) 100%);
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.opening-screen.is-opening::before {
+  opacity: 0;
+}
+
 .opening-screen[hidden] {
   display: none;
 }
@@ -170,7 +184,7 @@ button, a {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 50.6%;
+  width: 50.2%;
   overflow: hidden;
   background-color: var(--velvet-deep);
   will-change: transform;
@@ -193,38 +207,15 @@ button, a {
 
 .curtain-left {
   left: 0;
-  border-right: 1px solid rgba(230, 201, 122, 0.48);
 }
 
 .curtain-left::before { left: 0; }
 
 .curtain-right {
   right: 0;
-  border-left: 1px solid rgba(230, 201, 122, 0.48);
 }
 
 .curtain-right::before { right: 0; }
-
-.curtain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 54%, rgba(22, 1, 2, 0.52) 0%, rgba(18, 1, 2, 0.24) 58%, rgba(10, 0, 0, 0.5) 100%);
-  pointer-events: none;
-}
-
-.curtain-braid {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  z-index: 2;
-  background: linear-gradient(180deg, rgba(140, 106, 35, 0.35), #E6C97A, #FFF0B8, #E6C97A, rgba(140, 106, 35, 0.35));
-  opacity: 0.78;
-}
-
-.curtain-left .curtain-braid { right: 10px; }
-.curtain-right .curtain-braid { left: 10px; }
 
 .curtain-filigree {
   position: absolute;

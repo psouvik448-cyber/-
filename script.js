@@ -128,7 +128,6 @@
   const audioToggleBtn = document.getElementById('audioToggleBtn');
   let userWantsAudio = false;
   let audioUnavailable = false;
-  let fadeInterval = 0;
 
   const syncAudioButton = (playing) => {
     if (!audioToggleBtn) return;
@@ -136,37 +135,14 @@
     audioToggleBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
   };
 
-  const fadeInVolume = () => {
-    if (!audio) return;
-    window.clearInterval(fadeInterval);
-    try {
-      audio.volume = 0.08;
-    } catch (_) {
-      return;
-    }
-    fadeInterval = window.setInterval(() => {
-      if (audio.paused) {
-        window.clearInterval(fadeInterval);
-        return;
-      }
-      try {
-        const nextVol = Math.min(0.85, audio.volume + 0.08);
-        audio.volume = nextVol;
-        if (nextVol >= 0.85) window.clearInterval(fadeInterval);
-      } catch (_) {
-        window.clearInterval(fadeInterval);
-      }
-    }, 100);
-  };
-
   const startAudio = async () => {
     if (!audio || audioUnavailable) return;
     try {
       audio.muted = false;
+      audio.volume = 0.85;
       await audio.play();
       userWantsAudio = true;
       syncAudioButton(true);
-      fadeInVolume();
     } catch (_) {
       syncAudioButton(false);
     }
@@ -174,7 +150,6 @@
 
   const stopAudio = (keepIntent = false) => {
     if (!audio) return;
-    window.clearInterval(fadeInterval);
     audio.pause();
     if (!keepIntent) userWantsAudio = false;
     syncAudioButton(false);
