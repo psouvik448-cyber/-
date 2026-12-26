@@ -213,6 +213,8 @@
           <a href="#amantran">আমন্ত্রণপত্র</a>
           <span aria-hidden="true">·</span>
           <a href="#anusthan">অনুষ্ঠান সূচি</a>
+          <span aria-hidden="true">·</span>
+          <a href="#sangeet">সানাই আসর</a>
         </nav>
       </div>
     </header>
@@ -395,6 +397,101 @@
       </div>
     </section>
 
+    <!-- SECTION 5B: সানাই ও মঙ্গল সুর (INTERACTIVE MUSIC PLAYER) -->
+    <section class="royal-section" id="sangeet" aria-labelledby="sangeetHeading">
+      <div class="section-header section-reveal">
+        <p class="section-eyebrow">WEDDING SOUNDTRACK</p>
+        <h2 class="section-title foil-text" id="sangeetHeading">সানাই ও মঙ্গল সুর</h2>
+        <svg class="hairline-divider" aria-hidden="true"><use href="#filigree-divider"/></svg>
+      </div>
+
+      <div class="stationery-card velvet-card music-player-card section-reveal" style="--reveal-delay: 60ms">
+        <svg class="corner-filigree tl" aria-hidden="true"><use href="#filigree-corner"/></svg>
+        <svg class="corner-filigree tr" aria-hidden="true"><use href="#filigree-corner"/></svg>
+        <svg class="corner-filigree bl" aria-hidden="true"><use href="#filigree-corner"/></svg>
+        <svg class="corner-filigree br" aria-hidden="true"><use href="#filigree-corner"/></svg>
+
+        <div class="player-now-playing">
+          <div class="player-status-row">
+            <span class="player-status-pill" id="playerStatusPill">সানাই প্রস্তুত</span>
+            <button class="loop-mode-btn" id="loopModeBtn" type="button" aria-pressed="false">অটো-নেক্সট চালু</button>
+          </div>
+          <h3 class="player-track-title foil-text" id="playerTrackTitle">মঙ্গল সানাই — বেনারসি ধুন</h3>
+          <p class="player-track-meta" id="playerTrackMeta">ঐতিহ্যবাহী বিবাহের সানাই · ১ / ৫</p>
+        </div>
+
+        <div class="player-seek-wrap">
+          <input
+            type="range"
+            class="music-seek-bar"
+            id="musicSeekBar"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-label="সুরের সময় পরিবর্তন করুন">
+          <div class="player-time-row">
+            <span id="musicCurrentTime">0:00</span>
+            <span id="musicDuration">1:15</span>
+          </div>
+        </div>
+
+        <div class="transport-row" role="group" aria-label="মিউজিক নিয়ন্ত্রণ">
+          <button class="transport-btn" id="prevTrackBtn" type="button" aria-label="পূর্ববর্তী সুর" title="পূর্ববর্তী সুর">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" fill="currentColor"/></svg>
+          </button>
+          <button class="transport-btn" id="rewind10Btn" type="button" aria-label="১০ সেকেন্ড পেছনে" title="-10s">-10s</button>
+          <button class="transport-play-btn" id="playerPlayBtn" type="button" aria-label="চালু বা বন্ধ করুন" aria-pressed="false">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="currentColor"/></svg>
+          </button>
+          <button class="transport-btn" id="forward10Btn" type="button" aria-label="১০ সেকেন্ড এগিয়ে" title="+10s">+10s</button>
+          <button class="transport-btn" id="nextTrackBtn" type="button" aria-label="পরবর্তী সুর" title="পরবর্তী সুর">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" fill="currentColor"/></svg>
+          </button>
+        </div>
+
+        <p class="playlist-heading">পছন্দের সুর বেছে নিন</p>
+        <div class="track-playlist" id="trackPlaylist">
+          <button class="track-row is-active" type="button" data-index="0" data-src="./assets/shehnai.mp3" data-title="মঙ্গল সানাই — বেনারসি ধুন" data-sub="ঐতিহ্যবাহী বিবাহের সানাই">
+            <span class="track-num">০১</span>
+            <span class="track-info">
+              <span class="track-name">মঙ্গল সানাই — বেনারসি ধুন</span>
+              <span class="track-sub">ঐতিহ্যবাহী বিবাহের সানাই</span>
+            </span>
+          </button>
+          <button class="track-row" type="button" data-index="1" data-src="./assets/shehnai-drut.mp3" data-title="উৎসবের সানাই — দ্রুত তিনতাল" data-sub="রাগ পূরবী ও তবলা">
+            <span class="track-num">০২</span>
+            <span class="track-info">
+              <span class="track-name">উৎসবের সানাই — দ্রুত তিনতাল</span>
+              <span class="track-sub">রাগ পূরবী ও তবলা</span>
+            </span>
+          </button>
+          <button class="track-row" type="button" data-index="2" data-src="./assets/shehnai-utsav.mp3" data-title="শুভ সন্ধ্যার সানাই" data-sub="মধুর সানাইয়ের সুরলহরী">
+            <span class="track-num">০৩</span>
+            <span class="track-info">
+              <span class="track-name">শুভ সন্ধ্যার সানাই</span>
+              <span class="track-sub">মধুর সানাইয়ের সুরলহরী</span>
+            </span>
+          </button>
+          <button class="track-row" type="button" data-index="3" data-src="./assets/shehnai-basant.mp3" data-title="যদি যদি — বাংলা বিয়ের গান" data-sub="উৎসবমুখর বাঙালি বিয়ের সুর">
+            <span class="track-num">০৪</span>
+            <span class="track-info">
+              <span class="track-name">যদি যদি — বাংলা বিয়ের গান</span>
+              <span class="track-sub">উৎসবমুখর বাঙালি বিয়ের সুর</span>
+            </span>
+          </button>
+          <button class="track-row" type="button" data-index="4" data-src="./assets/wedding-melody.mp3" data-title="শুভ বিবাহের মেলোডি" data-sub="সফট ইন্ডিয়ান ইনস্ট্রুমেন্টাল">
+            <span class="track-num">০৫</span>
+            <span class="track-info">
+              <span class="track-name">শুভ বিবাহের মেলোডি</span>
+              <span class="track-sub">সফট ইন্ডিয়ান ইনস্ট্রুমেন্টাল</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION 6: FOOTER & DEVELOPER CREDIT -->
     <footer class="royal-section footer-section section-reveal" id="footer">
       <div class="stationery-card velvet-card footer-card">
@@ -422,7 +519,7 @@
   </main>
 
   <!-- Shehnai Background Audio & Floating Mute/Unmute Toggle -->
-  <audio id="shehnaiAudio" src="./assets/shehnai.mp3" loop preload="auto"></audio>
+  <audio id="shehnaiAudio" src="./assets/shehnai.mp3" preload="auto"></audio>
   <button
     class="audio-toggle-btn"
     id="audioToggleBtn"

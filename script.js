@@ -2,6 +2,13 @@
   'use strict';
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const toBengaliDigits = (val) => String(val).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+  const formatTime = (sec) => {
+    if (!Number.isFinite(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
+  };
 
   // ---------------------------------------------------------
   // 1. Live Countdown Timer (Target: 26 January 2027 IST)
@@ -122,29 +129,64 @@
   };
 
   // ---------------------------------------------------------
-  // 5. Shehnai Audio & Floating Mute/Unmute Toggle
+  // 5. Multi-Track Shehnai Audio Player, Skip & Playlist Controls
   // ---------------------------------------------------------
   const audio = document.getElementById('shehnaiAudio');
   const audioToggleBtn = document.getElementById('audioToggleBtn');
-  let userWantsAudio = false;
-  let audioUnavailable = false;
+  const playerPlayBtn = document.getElementById('playerPlayBtn');
+  const prevTrackBtn = document.getElementById('prevTrackBtn');
+  const nextTrackBtn = document.getElementById('nextTrackBtn');
+  const rewind10Btn = document.getElementById('rewind10Btn');
+  const forward10Btn = document.getElementById('forward10Btn');
+  const loopModeBtn = document.getElementById('loopModeBtn');
+  const seekBar = document.getElementById('musicSeekBar');
+  const currentTimeEl = document.getElementById('musicCurrentTime');
+  const durationEl = document.getElementById('musicDuration');
+  const statusPillEl = document.getElementById('playerStatusPill');
+  const trackTitleEl = document.getElementById('playerTrackTitle');
+  const trackMetaEl = document.getElementById('playerTrackMeta');
+  const trackButtons = Array.from(document.querySelectorAll('#trackPlaylist .track-row'));
 
-  const syncAudioButton = (playing) => {
-    if (!audioToggleBtn) return;
-    audioToggleBtn.classList.toggle('is-playing', playing);
-    audioToggleBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  let currentTrackIndex = 0;
+  let userWantsAudio = false;
+  let singleLoop = false;
+  let isSeeking = false;
+
+  const syncPlayUI = (playing) => {
+    if (audioToggleBtn) {
+      audioToggleBtn.classList.toggle('is-playing', playing);
+      audioToggleBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    }
+    if (playerPlayBtn) {
+      playerPlayBtn.classList.toggle('is-playing', playing);
+      playerPlayBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    }
+    if (statusPillEl) {
+      statusPillEl.textContent = playing ? 'এখন চলছে' : 'বিরতি';
+    }
+  };
+
+  const syncTrackUI = (index) => {
+    const btn = trackButtons[index];
+    if (!btn) return;
+    trackButtons.forEach((el, i) => el.classList.toggle('is-active', i === index));
+    if (trackTitleEl) trackTitleEl.textContent = btn.dataset.title || '';
+    if (trackMetaEl) {
+      const sub = btn.dataset.sub || '';
+      trackMetaEl.textContent = `${sub} · ${toBengaliDigits(index + 1)} / ${toBengaliDigits(trackButtons.length)}`;
+    }
   };
 
   const startAudio = async () => {
-    if (!audio || audioUnavailable) return;
+    if (!audio) return;
     try {
       audio.muted = false;
       audio.volume = 0.85;
       await audio.play();
       userWantsAudio = true;
-      syncAudioButton(true);
+      syncPlayUI(true);
     } catch (_) {
-      syncAudioButton(false);
+      syncPlayUI(false);
     }
   };
 
@@ -152,32 +194,108 @@
     if (!audio) return;
     audio.pause();
     if (!keepIntent) userWantsAudio = false;
-    syncAudioButton(false);
+    syncPlayUI(false);
+  };
+
+  const selectTrack = (index, autoplay = true) => {
+    if (!audio || trackButtons.length === 0) return;
+    const total = trackButtons.length;
+    currentTrackIndex = ((index % total) + total) % total;
+    const btn = trackButtons[currentTrackIndex];
+    const nextSrc = btn.dataset.src;
+    syncTrackUI(currentTrackIndex);
+
+    if (seekBar) seekBar.value = '0';
+    if (currentTimeEl) currentTimeEl.textContent = '0:00';
+    if (durationEl) durationEl.textContent = '--:--';
+
+    if (nextSrc) {
+      audio.src = nextSrc;
+      audio.load();
+    }
+    if (autoplay) {
+      startAudio();
+    } else {
+      syncPlayUI(false);
+    }
+  };
+
+  const togglePlay = () => {
+    if (!audio) return;
+    if (audio.paused) startAudio();
+    else stopAudio(false);
+  };
+
+  const skipSeconds = (delta) => {
+    if (!audio || !Number.isFinite(audio.duration)) return;
+    audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + delta));
   };
 
   if (audio) {
-    audio.addEventListener('error', () => {
-      audioUnavailable = true;
-      if (audioToggleBtn) {
-        audioToggleBtn.disabled = true;
-        audioToggleBtn.classList.add('is-unavailable');
+    audio.addEventListener('loadedmetadata', () => {
+      if (durationEl && Number.isFinite(audio.duration)) {
+        durationEl.textContent = formatTime(audio.duration);
       }
     });
-  }
 
-  if (audioToggleBtn) {
-    audioToggleBtn.addEventListener('click', () => {
-      if (!audio || audioUnavailable) return;
-      if (audio.paused) {
+    audio.addEventListener('timeupdate', () => {
+      if (isSeeking || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+      if (seekBar) seekBar.value = String((audio.currentTime / audio.duration) * 100);
+      if (currentTimeEl) currentTimeEl.textContent = formatTime(audio.currentTime);
+    });
+
+    audio.addEventListener('ended', () => {
+      if (singleLoop) {
+        audio.currentTime = 0;
         startAudio();
       } else {
-        stopAudio(false);
+        selectTrack(currentTrackIndex + 1, true);
       }
+    });
+
+    audio.addEventListener('error', () => {
+      syncPlayUI(false);
     });
   }
 
+  if (seekBar && audio) {
+    seekBar.addEventListener('input', () => {
+      isSeeking = true;
+      if (Number.isFinite(audio.duration) && currentTimeEl) {
+        const previewSec = (Number(seekBar.value) / 100) * audio.duration;
+        currentTimeEl.textContent = formatTime(previewSec);
+      }
+    });
+    seekBar.addEventListener('change', () => {
+      if (Number.isFinite(audio.duration)) {
+        audio.currentTime = (Number(seekBar.value) / 100) * audio.duration;
+      }
+      isSeeking = false;
+    });
+  }
+
+  if (audioToggleBtn) audioToggleBtn.addEventListener('click', togglePlay);
+  if (playerPlayBtn) playerPlayBtn.addEventListener('click', togglePlay);
+  if (prevTrackBtn) prevTrackBtn.addEventListener('click', () => selectTrack(currentTrackIndex - 1, true));
+  if (nextTrackBtn) nextTrackBtn.addEventListener('click', () => selectTrack(currentTrackIndex + 1, true));
+  if (rewind10Btn) rewind10Btn.addEventListener('click', () => skipSeconds(-10));
+  if (forward10Btn) forward10Btn.addEventListener('click', () => skipSeconds(10));
+
+  if (loopModeBtn) {
+    loopModeBtn.addEventListener('click', () => {
+      singleLoop = !singleLoop;
+      loopModeBtn.classList.toggle('is-single', singleLoop);
+      loopModeBtn.setAttribute('aria-pressed', singleLoop ? 'true' : 'false');
+      loopModeBtn.textContent = singleLoop ? 'একই সুর লুপ চালু' : 'অটো-নেক্সট চালু';
+    });
+  }
+
+  trackButtons.forEach((btn, idx) => {
+    btn.addEventListener('click', () => selectTrack(idx, true));
+  });
+
   document.addEventListener('visibilitychange', () => {
-    if (!audio || audioUnavailable) return;
+    if (!audio) return;
     if (document.hidden) {
       if (!audio.paused) stopAudio(true);
     } else if (userWantsAudio && audio.paused) {
