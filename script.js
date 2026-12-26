@@ -32,7 +32,7 @@
   }
 
   // ---------------------------------------------------------
-  // 2. Smooth Scroll-Reveal Animations (IntersectionObserver)
+  // 2. Staggered Scroll-Reveal Animations (IntersectionObserver)
   // ---------------------------------------------------------
   const revealNodes = document.querySelectorAll('.section-reveal');
   if ('IntersectionObserver' in window && !reducedMotion) {
@@ -58,30 +58,75 @@
   }
 
   // ---------------------------------------------------------
-  // 3. GPU-Accelerated Golden & Rose Petal Rain
+  // 3. Scroll Progress Ornament & Subtle Hero/Mandala Parallax
+  // ---------------------------------------------------------
+  const progressBar = document.getElementById('scrollProgressBar');
+  const parallaxTop = document.getElementById('parallaxMandalaTop');
+  const parallaxBottom = document.getElementById('parallaxMandalaBottom');
+  const heroParallaxArch = document.getElementById('heroParallaxArch');
+  let scrollRaf = 0;
+
+  const updateScrollEffects = () => {
+    scrollRaf = 0;
+    const scrollTop = window.scrollY || window.pageYOffset || 0;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+
+    if (progressBar) {
+      progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+
+    if (!reducedMotion) {
+      if (parallaxTop) {
+        parallaxTop.style.transform = `translate3d(0, ${(scrollTop * 0.06).toFixed(1)}px, 0)`;
+      }
+      if (parallaxBottom) {
+        parallaxBottom.style.transform = `translate3d(0, ${(-scrollTop * 0.05).toFixed(1)}px, 0)`;
+      }
+      if (heroParallaxArch && scrollTop < 900) {
+        heroParallaxArch.style.transform = `translate3d(0, ${(scrollTop * 0.08).toFixed(1)}px, 0)`;
+      }
+    }
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!scrollRaf) {
+        scrollRaf = window.requestAnimationFrame(updateScrollEffects);
+      }
+    },
+    { passive: true }
+  );
+  updateScrollEffects();
+
+  // ---------------------------------------------------------
+  // 4. GPU-Accelerated Rose Petals & Warm Golden Bokeh Dust
   // ---------------------------------------------------------
   const petalStage = document.getElementById('petalStage');
-  let petalsStarted = false;
+  let atmosphereStarted = false;
 
-  const startPetalRain = () => {
-    if (petalsStarted || !petalStage || reducedMotion) return;
-    petalsStarted = true;
+  const startAtmosphere = () => {
+    if (atmosphereStarted || !petalStage || reducedMotion) return;
+    atmosphereStarted = true;
 
-    const count = window.innerWidth < 768 ? 14 : 24;
+    const isMobile = window.innerWidth < 768;
+    const petalCount = isMobile ? 12 : 20;
+    const dustCount = isMobile ? 10 : 18;
     const fragment = document.createDocumentFragment();
 
-    for (let i = 0; i < count; i += 1) {
+    for (let i = 0; i < petalCount; i += 1) {
       const petal = document.createElement('span');
       const isGold = i % 3 === 0;
       petal.className = `petal ${isGold ? 'petal-gold' : 'petal-rose'}`;
 
-      const x = ((i + 0.5) / count) * 96 + (Math.random() * 4 - 2);
+      const x = ((i + 0.5) / petalCount) * 96 + (Math.random() * 4 - 2);
       const size = 10 + Math.random() * 7;
-      const dur = 8 + Math.random() * 6;
+      const dur = 8.5 + Math.random() * 5.5;
       const delay = -(Math.random() * dur);
       const drift = (Math.random() * 90 - 45).toFixed(1) + 'px';
       const spin = Math.round(240 + Math.random() * 240) + 'deg';
-      const alpha = (0.62 + Math.random() * 0.25).toFixed(2);
+      const alpha = (0.6 + Math.random() * 0.25).toFixed(2);
 
       petal.style.setProperty('--x', `${x.toFixed(2)}%`);
       petal.style.setProperty('--size', `${size.toFixed(1)}px`);
@@ -94,11 +139,32 @@
       fragment.appendChild(petal);
     }
 
+    for (let j = 0; j < dustCount; j += 1) {
+      const speck = document.createElement('span');
+      speck.className = 'dust-speck';
+
+      const x = ((j + 0.5) / dustCount) * 94 + (Math.random() * 4 - 2);
+      const size = 3 + Math.random() * 3.5;
+      const dur = 10 + Math.random() * 7;
+      const delay = -(Math.random() * dur);
+      const drift = (Math.random() * 54 - 27).toFixed(1) + 'px';
+      const alpha = (0.45 + Math.random() * 0.35).toFixed(2);
+
+      speck.style.setProperty('--x', `${x.toFixed(2)}%`);
+      speck.style.setProperty('--size', `${size.toFixed(1)}px`);
+      speck.style.setProperty('--dur', `${dur.toFixed(2)}s`);
+      speck.style.setProperty('--delay', `${delay.toFixed(2)}s`);
+      speck.style.setProperty('--drift', drift);
+      speck.style.setProperty('--alpha', alpha);
+
+      fragment.appendChild(speck);
+    }
+
     petalStage.appendChild(fragment);
   };
 
   // ---------------------------------------------------------
-  // 4. Shehnai Audio & Floating Mute/Unmute Toggle
+  // 5. Shehnai Audio & Floating Mute/Unmute Toggle
   // ---------------------------------------------------------
   const audio = document.getElementById('shehnaiAudio');
   const audioToggleBtn = document.getElementById('audioToggleBtn');
@@ -187,25 +253,32 @@
   });
 
   // ---------------------------------------------------------
-  // 5. Split-Curtain & Wax Seal Opening Experience
+  // 6. Theatrical Split-Curtain & Wax Seal Opener
   // ---------------------------------------------------------
   const openingScreen = document.getElementById('openingScreen');
   const openInvitationBtn = document.getElementById('openInvitationBtn');
 
   if (openingScreen && openInvitationBtn) {
-    openInvitationBtn.addEventListener('click', () => {
-      document.body.classList.remove('is-curtain-locked');
-      openingScreen.classList.add('is-opening');
+    openInvitationBtn.addEventListener(
+      'click',
+      () => {
+        document.body.classList.remove('is-curtain-locked');
+        document.body.classList.add('is-hero-revealed');
+        openingScreen.classList.add('is-opening');
 
-      startAudio();
-      startPetalRain();
+        startAudio();
+        startAtmosphere();
+        updateScrollEffects();
 
-      window.setTimeout(() => {
-        openingScreen.setAttribute('hidden', '');
-      }, 1250);
-    }, { once: true });
+        window.setTimeout(() => {
+          openingScreen.setAttribute('hidden', '');
+        }, 1250);
+      },
+      { once: true }
+    );
   } else {
     document.body.classList.remove('is-curtain-locked');
-    startPetalRain();
+    document.body.classList.add('is-hero-revealed');
+    startAtmosphere();
   }
 })();
