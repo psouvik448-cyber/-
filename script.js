@@ -58,7 +58,7 @@
   }
 
   // ---------------------------------------------------------
-  // 3. Scroll Progress Ornament & Subtle Hero/Mandala Parallax
+  // 3. Scroll Progress Ornament & Subtle Studio Parallax
   // ---------------------------------------------------------
   const progressBar = document.getElementById('scrollProgressBar');
   const parallaxTop = document.getElementById('parallaxMandalaTop');
@@ -78,13 +78,13 @@
 
     if (!reducedMotion) {
       if (parallaxTop) {
-        parallaxTop.style.transform = `translate3d(0, ${(scrollTop * 0.06).toFixed(1)}px, 0)`;
+        parallaxTop.style.transform = `translate3d(0, ${(scrollTop * 0.05).toFixed(1)}px, 0)`;
       }
       if (parallaxBottom) {
-        parallaxBottom.style.transform = `translate3d(0, ${(-scrollTop * 0.05).toFixed(1)}px, 0)`;
+        parallaxBottom.style.transform = `translate3d(0, ${(-scrollTop * 0.045).toFixed(1)}px, 0)`;
       }
       if (heroParallaxArch && scrollTop < 900) {
-        heroParallaxArch.style.transform = `translate3d(0, ${(scrollTop * 0.08).toFixed(1)}px, 0)`;
+        heroParallaxArch.style.transform = `translate3d(0, ${(scrollTop * 0.065).toFixed(1)}px, 0)`;
       }
     }
   };
@@ -101,66 +101,67 @@
   updateScrollEffects();
 
   // ---------------------------------------------------------
-  // 4. GPU-Accelerated Rose Petals & Warm Golden Bokeh Dust
+  // 4. Out-of-Focus Warm Golden Bokeh & Silk Light Blurs
   // ---------------------------------------------------------
-  const petalStage = document.getElementById('petalStage');
+  const bokehStage = document.getElementById('bokehStage');
   let atmosphereStarted = false;
 
-  const startAtmosphere = () => {
-    if (atmosphereStarted || !petalStage || reducedMotion) return;
+  const startAmbientLight = () => {
+    if (atmosphereStarted || !bokehStage || reducedMotion) return;
     atmosphereStarted = true;
 
     const isMobile = window.innerWidth < 768;
-    const petalCount = isMobile ? 12 : 20;
-    const dustCount = isMobile ? 10 : 18;
+    const bokehCount = isMobile ? 10 : 18;
+    const silkCount = isMobile ? 5 : 9;
     const fragment = document.createDocumentFragment();
 
-    for (let i = 0; i < petalCount; i += 1) {
-      const petal = document.createElement('span');
-      const isGold = i % 3 === 0;
-      petal.className = `petal ${isGold ? 'petal-gold' : 'petal-rose'}`;
+    for (let i = 0; i < bokehCount; i += 1) {
+      const orb = document.createElement('span');
+      orb.className = 'bokeh-orb';
 
-      const x = ((i + 0.5) / petalCount) * 96 + (Math.random() * 4 - 2);
-      const size = 10 + Math.random() * 7;
-      const dur = 8.5 + Math.random() * 5.5;
+      const x = ((i + 0.5) / bokehCount) * 94 + (Math.random() * 4 - 2);
+      const size = 8 + Math.random() * 18;
+      const blur = 1.5 + Math.random() * 3.5;
+      const dur = 12 + Math.random() * 8;
       const delay = -(Math.random() * dur);
-      const drift = (Math.random() * 90 - 45).toFixed(1) + 'px';
-      const spin = Math.round(240 + Math.random() * 240) + 'deg';
-      const alpha = (0.6 + Math.random() * 0.25).toFixed(2);
+      const drift = (Math.random() * 52 - 26).toFixed(1) + 'px';
+      const alpha = (0.18 + Math.random() * 0.24).toFixed(2);
 
-      petal.style.setProperty('--x', `${x.toFixed(2)}%`);
-      petal.style.setProperty('--size', `${size.toFixed(1)}px`);
-      petal.style.setProperty('--dur', `${dur.toFixed(2)}s`);
-      petal.style.setProperty('--delay', `${delay.toFixed(2)}s`);
-      petal.style.setProperty('--drift', drift);
-      petal.style.setProperty('--spin', spin);
-      petal.style.setProperty('--alpha', alpha);
+      orb.style.setProperty('--x', `${x.toFixed(2)}%`);
+      orb.style.setProperty('--size', `${size.toFixed(1)}px`);
+      orb.style.setProperty('--blur', `${blur.toFixed(1)}px`);
+      orb.style.setProperty('--dur', `${dur.toFixed(2)}s`);
+      orb.style.setProperty('--delay', `${delay.toFixed(2)}s`);
+      orb.style.setProperty('--drift', drift);
+      orb.style.setProperty('--alpha', alpha);
 
-      fragment.appendChild(petal);
+      fragment.appendChild(orb);
     }
 
-    for (let j = 0; j < dustCount; j += 1) {
-      const speck = document.createElement('span');
-      speck.className = 'dust-speck';
+    for (let j = 0; j < silkCount; j += 1) {
+      const wisp = document.createElement('span');
+      wisp.className = 'silk-blur';
 
-      const x = ((j + 0.5) / dustCount) * 94 + (Math.random() * 4 - 2);
-      const size = 3 + Math.random() * 3.5;
-      const dur = 10 + Math.random() * 7;
+      const x = ((j + 0.5) / silkCount) * 92 + (Math.random() * 5 - 2.5);
+      const size = 14 + Math.random() * 16;
+      const blur = 2.5 + Math.random() * 3.5;
+      const dur = 14 + Math.random() * 8;
       const delay = -(Math.random() * dur);
-      const drift = (Math.random() * 54 - 27).toFixed(1) + 'px';
-      const alpha = (0.45 + Math.random() * 0.35).toFixed(2);
+      const drift = (Math.random() * 70 - 35).toFixed(1) + 'px';
+      const alpha = (0.12 + Math.random() * 0.14).toFixed(2);
 
-      speck.style.setProperty('--x', `${x.toFixed(2)}%`);
-      speck.style.setProperty('--size', `${size.toFixed(1)}px`);
-      speck.style.setProperty('--dur', `${dur.toFixed(2)}s`);
-      speck.style.setProperty('--delay', `${delay.toFixed(2)}s`);
-      speck.style.setProperty('--drift', drift);
-      speck.style.setProperty('--alpha', alpha);
+      wisp.style.setProperty('--x', `${x.toFixed(2)}%`);
+      wisp.style.setProperty('--size', `${size.toFixed(1)}px`);
+      wisp.style.setProperty('--blur', `${blur.toFixed(1)}px`);
+      wisp.style.setProperty('--dur', `${dur.toFixed(2)}s`);
+      wisp.style.setProperty('--delay', `${delay.toFixed(2)}s`);
+      wisp.style.setProperty('--drift', drift);
+      wisp.style.setProperty('--alpha', alpha);
 
-      fragment.appendChild(speck);
+      fragment.appendChild(wisp);
     }
 
-    petalStage.appendChild(fragment);
+    bokehStage.appendChild(fragment);
   };
 
   // ---------------------------------------------------------
@@ -253,7 +254,7 @@
   });
 
   // ---------------------------------------------------------
-  // 6. Theatrical Split-Curtain & Wax Seal Opener
+  // 6. Velvet Curtain & 3D Wax Seal Opener
   // ---------------------------------------------------------
   const openingScreen = document.getElementById('openingScreen');
   const openInvitationBtn = document.getElementById('openInvitationBtn');
@@ -267,7 +268,7 @@
         openingScreen.classList.add('is-opening');
 
         startAudio();
-        startAtmosphere();
+        startAmbientLight();
         updateScrollEffects();
 
         window.setTimeout(() => {
@@ -279,6 +280,6 @@
   } else {
     document.body.classList.remove('is-curtain-locked');
     document.body.classList.add('is-hero-revealed');
-    startAtmosphere();
+    startAmbientLight();
   }
 })();
