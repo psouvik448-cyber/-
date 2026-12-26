@@ -13,18 +13,19 @@
     const hoursEl = countdownEl.querySelector('[data-unit="hours"]');
     const minutesEl = countdownEl.querySelector('[data-unit="minutes"]');
     const secondsEl = countdownEl.querySelector('[data-unit="seconds"]');
+    let prev = { d: '', h: '', m: '', s: '' };
 
     const updateCountdown = () => {
       const diff = Math.max(0, targetTime - Date.now());
-      const days = Math.floor(diff / 86400000);
-      const hours = Math.floor((diff % 86400000) / 3600000);
-      const minutes = Math.floor((diff % 3600000) / 60000);
-      const seconds = Math.floor((diff % 60000) / 1000);
+      const d = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      const h = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
 
-      if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
-      if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
-      if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
-      if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+      if (daysEl && d !== prev.d) { daysEl.textContent = d; prev.d = d; }
+      if (hoursEl && h !== prev.h) { hoursEl.textContent = h; prev.h = h; }
+      if (minutesEl && m !== prev.m) { minutesEl.textContent = m; prev.m = m; }
+      if (secondsEl && s !== prev.s) { secondsEl.textContent = s; prev.s = s; }
     };
 
     updateCountdown();
@@ -45,7 +46,7 @@
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
     );
 
     revealNodes.forEach((node) => {
@@ -58,107 +59,63 @@
   }
 
   // ---------------------------------------------------------
-  // 3. Scroll Progress Ornament & Subtle Studio Parallax
+  // 3. Lightweight GPU Scroll Progress Bar
   // ---------------------------------------------------------
   const progressBar = document.getElementById('scrollProgressBar');
-  const parallaxTop = document.getElementById('parallaxMandalaTop');
-  const parallaxBottom = document.getElementById('parallaxMandalaBottom');
-  const heroParallaxArch = document.getElementById('heroParallaxArch');
   let scrollRaf = 0;
 
-  const updateScrollEffects = () => {
+  const updateScrollProgress = () => {
     scrollRaf = 0;
+    if (!progressBar) return;
     const scrollTop = window.scrollY || window.pageYOffset || 0;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
-
-    if (progressBar) {
-      progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
-    }
-
-    if (!reducedMotion) {
-      if (parallaxTop) {
-        parallaxTop.style.transform = `translate3d(0, ${(scrollTop * 0.05).toFixed(1)}px, 0)`;
-      }
-      if (parallaxBottom) {
-        parallaxBottom.style.transform = `translate3d(0, ${(-scrollTop * 0.045).toFixed(1)}px, 0)`;
-      }
-      if (heroParallaxArch && scrollTop < 900) {
-        heroParallaxArch.style.transform = `translate3d(0, ${(scrollTop * 0.065).toFixed(1)}px, 0)`;
-      }
-    }
+    progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
   };
 
   window.addEventListener(
     'scroll',
     () => {
       if (!scrollRaf) {
-        scrollRaf = window.requestAnimationFrame(updateScrollEffects);
+        scrollRaf = window.requestAnimationFrame(updateScrollProgress);
       }
     },
     { passive: true }
   );
-  updateScrollEffects();
+  updateScrollProgress();
 
   // ---------------------------------------------------------
-  // 4. Out-of-Focus Warm Golden Bokeh & Silk Light Blurs
+  // 4. Zero-Blur Soft Golden Bokeh Orbs (60fps Mobile Safe)
   // ---------------------------------------------------------
   const bokehStage = document.getElementById('bokehStage');
-  let atmosphereStarted = false;
+  let bokehStarted = false;
 
-  const startAmbientLight = () => {
-    if (atmosphereStarted || !bokehStage || reducedMotion) return;
-    atmosphereStarted = true;
+  const startBokeh = () => {
+    if (bokehStarted || !bokehStage || reducedMotion) return;
+    bokehStarted = true;
 
-    const isMobile = window.innerWidth < 768;
-    const bokehCount = isMobile ? 10 : 18;
-    const silkCount = isMobile ? 5 : 9;
+    const count = window.innerWidth < 768 ? 10 : 14;
     const fragment = document.createDocumentFragment();
 
-    for (let i = 0; i < bokehCount; i += 1) {
+    for (let i = 0; i < count; i += 1) {
       const orb = document.createElement('span');
       orb.className = 'bokeh-orb';
 
-      const x = ((i + 0.5) / bokehCount) * 94 + (Math.random() * 4 - 2);
-      const size = 8 + Math.random() * 18;
-      const blur = 1.5 + Math.random() * 3.5;
-      const dur = 12 + Math.random() * 8;
+      const x = ((i + 0.5) / count) * 94 + (Math.random() * 4 - 2);
+      const size = 12 + Math.random() * 18;
+      const dur = 12 + Math.random() * 7;
       const delay = -(Math.random() * dur);
-      const drift = (Math.random() * 52 - 26).toFixed(1) + 'px';
-      const alpha = (0.18 + Math.random() * 0.24).toFixed(2);
+      const drift = (Math.random() * 44 - 22).toFixed(1) + 'px';
+      const alpha = (0.3 + Math.random() * 0.25).toFixed(2);
 
       orb.style.setProperty('--x', `${x.toFixed(2)}%`);
       orb.style.setProperty('--size', `${size.toFixed(1)}px`);
-      orb.style.setProperty('--blur', `${blur.toFixed(1)}px`);
       orb.style.setProperty('--dur', `${dur.toFixed(2)}s`);
       orb.style.setProperty('--delay', `${delay.toFixed(2)}s`);
       orb.style.setProperty('--drift', drift);
       orb.style.setProperty('--alpha', alpha);
 
       fragment.appendChild(orb);
-    }
-
-    for (let j = 0; j < silkCount; j += 1) {
-      const wisp = document.createElement('span');
-      wisp.className = 'silk-blur';
-
-      const x = ((j + 0.5) / silkCount) * 92 + (Math.random() * 5 - 2.5);
-      const size = 14 + Math.random() * 16;
-      const blur = 2.5 + Math.random() * 3.5;
-      const dur = 14 + Math.random() * 8;
-      const delay = -(Math.random() * dur);
-      const drift = (Math.random() * 70 - 35).toFixed(1) + 'px';
-      const alpha = (0.12 + Math.random() * 0.14).toFixed(2);
-
-      wisp.style.setProperty('--x', `${x.toFixed(2)}%`);
-      wisp.style.setProperty('--size', `${size.toFixed(1)}px`);
-      wisp.style.setProperty('--blur', `${blur.toFixed(1)}px`);
-      wisp.style.setProperty('--dur', `${dur.toFixed(2)}s`);
-      wisp.style.setProperty('--delay', `${delay.toFixed(2)}s`);
-      wisp.style.setProperty('--drift', drift);
-      wisp.style.setProperty('--alpha', alpha);
-
-      fragment.appendChild(wisp);
     }
 
     bokehStage.appendChild(fragment);
@@ -254,7 +211,7 @@
   });
 
   // ---------------------------------------------------------
-  // 6. Velvet Curtain & 3D Wax Seal Opener
+  // 6. Smooth Velvet Curtain & Wax Seal Opener
   // ---------------------------------------------------------
   const openingScreen = document.getElementById('openingScreen');
   const openInvitationBtn = document.getElementById('openInvitationBtn');
@@ -268,18 +225,18 @@
         openingScreen.classList.add('is-opening');
 
         startAudio();
-        startAmbientLight();
-        updateScrollEffects();
+        updateScrollProgress();
 
         window.setTimeout(() => {
           openingScreen.setAttribute('hidden', '');
-        }, 1250);
+          startBokeh();
+        }, 940);
       },
       { once: true }
     );
   } else {
     document.body.classList.remove('is-curtain-locked');
     document.body.classList.add('is-hero-revealed');
-    startAmbientLight();
+    startBokeh();
   }
 })();
